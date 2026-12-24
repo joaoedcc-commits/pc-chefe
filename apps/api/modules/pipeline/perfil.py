@@ -33,7 +33,8 @@ ROUPAS = {"camiseta", "camisetas", "camisa", "camisas", "polo", "polos", "regata
 CALCADOS = {"tenis", "sapatenis", "sapato", "sapatos", "chinelo", "chinelos", "sandalia", "bota", "botas",
             "botina", "botinas", "coturno", "mocassim", "papete", "slide"}
 ACESSORIOS = {"relogio", "relogios", "smartwatch", "carteira", "carteiras", "cinto", "cintos", "bone",
-              "bones", "chapeu", "chapeus", "fivela", "fivelas", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel",
+              "bones", "chapeu", "chapeus", "fivela", "fivelas", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel", "aneis", "pingente", "bracelete",
+              "braceletes", "escapulario", "brinco", "brincos", "aliancas",
               "alianca", "bolsa", "pochete", "mochila", "necessaire", "suspensorio"}
 PERFUMES = {"perfume", "perfumes", "colonia", "colonias", "parfum", "toilette", "edp", "edt", "fragrancia",
             "fragrancias"}
