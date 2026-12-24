@@ -8,7 +8,7 @@ import os
 import random
 import re
 
-BRAND = "👔 PC CHEFE — estilo e perfume gastando menos!"
+BRAND = "👔 Pc — estilo e perfume gastando menos!"
 
 STYLES = {
     "urgencia": "convide a conferir logo, sem prometer prazo nem estoque",
