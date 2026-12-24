@@ -1,0 +1,127 @@
+"""Rodizio de nichos: antes de cada ciclo, escolhe o proximo nicho da fila e
+grava as palavras de busca dele em data/ciclo.json (lido por settings.py).
+
+O settings.json nunca e alterado pelo robo: ele e so do dono.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# O nome do nicho vai no link (subId). Todos comecam com "masc" para nao se
+# misturar com os nichos do Bolso Feliz no relatorio da mesma conta da Shopee.
+NICHOS = {
+    "masc_perfumes": [
+        "perfume masculino", "perfume masculino importado", "perfume árabe masculino",
+        "colônia masculina", "deo parfum masculino", "kit perfume masculino",
+        "perfume masculino 100ml", "body spray masculino",
+    ],
+    "masc_camisetas": [
+        "camiseta masculina", "kit camiseta masculina", "camiseta oversized masculina",
+        "camiseta dry fit masculina", "regata masculina", "camiseta algodão masculina",
+    ],
+    "masc_camisas": [
+        "camisa polo masculina", "camisa social masculina", "camisa linho masculina",
+        "camisa manga longa masculina", "camisa jeans masculina",
+    ],
+    "masc_calcas": [
+        "calça jeans masculina", "calça masculina", "calça cargo masculina",
+        "calça moletom masculina", "calça social masculina", "calça jogger masculina",
+    ],
+    "masc_bermudas": [
+        "bermuda masculina", "short masculino", "bermuda jeans masculina",
+        "bermuda moletom masculina", "short tactel masculino", "sunga masculina",
+    ],
+    "masc_casacos": [
+        "jaqueta masculina", "moletom masculino", "blusa de frio masculina",
+        "corta vento masculino", "suéter masculino",
+    ],
+    "masc_conjuntos": [
+        "conjunto masculino", "conjunto moletom masculino", "conjunto bermuda e camiseta masculino",
+        "agasalho masculino", "pijama masculino",
+    ],
+    "masc_intima": [
+        "cueca boxer masculina", "kit cueca masculina", "meia masculina", "kit meias masculinas",
+    ],
+    "masc_calcados": [
+        "tênis masculino", "sapatênis masculino", "chinelo masculino",
+        "sapato social masculino", "bota masculina",
+    ],
+    "masc_acessorios": [
+        "relógio masculino", "carteira masculina", "cinto masculino", "boné masculino",
+        "óculos de sol masculino", "corrente masculina", "bolsa transversal masculina",
+    ],
+}
+
+# Rodadas de cada nicho por volta; quem nao esta aqui entra com 1.
+BASE = {"masc_perfumes": 4, "masc_camisetas": 3, "masc_calcas": 2, "masc_bermudas": 2, "masc_camisas": 2}
+
+ORDEM = list(NICHOS)
+PESO_ARQUIVO = "nichos_peso.json"
+
+
+def _pesos() -> dict:
+    """Rodadas = BASE x multiplicador medido pelo checar_visitas.py (so aumenta, maximo 8)."""
+    try:
+        extra = json.loads((ROOT / "data" / PESO_ARQUIVO).read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        extra = {}
+    pesos = {}
+    for nicho in ORDEM:
+        try:
+            mult = float(extra.get(nicho, 1))
+        except (TypeError, ValueError):
+            mult = 1.0
+        pesos[nicho] = min(8, round(BASE.get(nicho, 1) * max(1.0, mult)))
+    return pesos
+
+
+def _sequencia(pesos: dict) -> list:
+    """Distribui as rodadas espalhadas, sem dois nichos iguais seguidos.
+
+    Round-robin ponderado suave: cada nicho acumula seu peso a cada passo e o
+    maior saldo sai, pagando o total. Nichos pesados ficam bem espalhados, sem
+    sobrar um bloco repetido no fim da volta.
+    """
+    total = sum(int(v) for v in pesos.values())
+    saldo = {n: 0 for n in pesos}
+    saida = []
+    for _ in range(total):
+        for n, v in pesos.items():
+            saldo[n] += int(v)
+        escolha = max((n for n in pesos if int(pesos[n]) > 0 and n != (saida[-1] if saida else None)),
+                      key=lambda n: saldo[n])
+        saldo[escolha] -= total
+        saida.append(escolha)
+    # Fim da volta emenda com o inicio da proxima: troca o ultimo por um
+    # item do meio que nao repita vizinho, se os dois pontas forem iguais.
+    if len(saida) > 3 and saida[0] == saida[-1]:
+        for k in range(len(saida) // 2, len(saida) - 2):
+            a, b = saida[k - 1], saida[k + 1]
+            if saida[-1] not in (a, b) and saida[k] not in (saida[-2], saida[0]):
+                saida[k], saida[-1] = saida[-1], saida[k]
+                break
+    return saida
+
+
+def main():
+    estado = ROOT / "data" / "last_keyword.txt"
+    posicao = ROOT / "data" / "posicao_rodizio.txt"
+    sequencia = _sequencia(_pesos())
+    try:
+        pos = int(posicao.read_text(encoding="utf-8").strip())
+    except (FileNotFoundError, ValueError):
+        pos = -1
+    pos = (pos + 1) % len(sequencia)
+    proximo = sequencia[pos]
+
+    estado.parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "ciclo.json").write_text(
+        json.dumps({"palavras_de_busca": NICHOS[proximo]}, ensure_ascii=False), encoding="utf-8")
+    estado.write_text(proximo, encoding="utf-8")
+    posicao.write_text(str(pos), encoding="utf-8")
+    print(f"nicho do ciclo: {proximo} ({pos + 1}/{len(sequencia)})")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,45 @@
+{
+    "modo": "teste",
+    "janela_inicio": "09:00",
+    "janela_fim": "23:00",
+    "mensagens_por_hora": 10,
+    "variacao_minutos": 2,
+    "tolerancia_minutos": 30,
+    "intervalo_minimo_minutos": 3,
+    "dias_da_semana": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+    ],
+    "palavras_de_busca": [
+        "camiseta masculina",
+        "calça masculina",
+        "perfume masculino"
+    ],
+    "paginas_por_busca": 20,
+    "candidatos_por_busca": 40,
+    "cache_busca_minutos": 30,
+    "comissao_minima": 0.05,
+    "preco_minimo": 10,
+    "preco_maximo": 150,
+    "nota_minima": 4.7,
+    "vendas_minimas": 100,
+    "nao_repetir_dias": 30,
+    "desconto_maximo": 60,
+    "mostrar_preco_de": false,
+    "aviso_preco": true,
+    "tolerancia_mudanca_preco": 0.02,
+    "usar_link_curto": false,
+    "pesos": {
+        "commission": 0.3,
+        "conversion": 0.2,
+        "discount": 0.15,
+        "popularity": 0.15,
+        "rating": 0.1,
+        "price": 0.1
+    }
+}

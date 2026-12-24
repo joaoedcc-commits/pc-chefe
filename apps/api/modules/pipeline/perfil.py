@@ -1,0 +1,79 @@
+"""Regra do grupo: so moda masculina e perfume masculino.
+
+A busca da Shopee e frouxa: "perfume masculino" traz perfume feminino e "camisa
+masculina" traz barbeador. Por isso o produto so passa quando o TITULO:
+  1. diz que e de homem (masculino, homem, men...);
+  2. e roupa, calcado, acessorio de vestir ou perfume;
+  3. nao cita mulher, crianca nem outro assunto.
+Na duvida, fica de fora. Comparacao por palavra inteira, sem acento.
+"""
+import re
+import unicodedata
+
+MASCULINO = {"masculino", "masculina", "masculinos", "masculinas", "masc", "homem", "homens",
+             "men", "mens", "man", "male", "homme", "uomo", "him"}
+
+# Personagens com "homem"/"man" no nome nao dizem para quem e a roupa.
+PERSONAGENS = re.compile(r"\b(homem (aranha|de ferro|formiga)|(spider|iron|super|bat|ant) man)\b")
+
+FEMININO = {"feminino", "feminina", "femininos", "femininas", "fem", "mulher", "mulheres", "women",
+            "womens", "woman", "femme", "menina", "meninas", "gestante", "vestido", "vestidos", "saia",
+            "saias", "cropped", "calcinha", "calcinhas", "sutia", "sutias", "biquini", "her"}
+
+INFANTIL = {"infantil", "infantis", "infanto", "juvenil", "crianca", "criancas", "kids", "bebe", "bebes",
+            "baby", "menino", "meninos", "filho", "filhos", "brinquedo", "boneco", "pet", "cachorro"}
+
+ROUPAS = {"camiseta", "camisetas", "camisa", "camisas", "polo", "polos", "regata", "regatas", "blusa",
+          "blusas", "blusao", "calca", "calcas", "jeans", "bermuda", "bermudas", "short", "shorts", "sunga",
+          "sungas", "jaqueta", "jaquetas", "casaco", "casacos", "moletom", "moletons", "sueter", "cardigan",
+          "blazer", "terno", "ternos", "colete", "cortavento", "agasalho", "conjunto", "conjuntos", "pijama",
+          "pijamas", "roupao", "cueca", "cuecas", "meia", "meias", "segundapele", "gravata", "gravatas"}
+CALCADOS = {"tenis", "sapatenis", "sapato", "sapatos", "chinelo", "chinelos", "sandalia", "bota", "botas",
+            "botina", "coturno", "mocassim", "papete", "slide"}
+ACESSORIOS = {"relogio", "relogios", "smartwatch", "carteira", "carteiras", "cinto", "cintos", "bone",
+              "bones", "chapeu", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel",
+              "alianca", "bolsa", "pochete", "mochila", "necessaire", "suspensorio"}
+PERFUMES = {"perfume", "perfumes", "colonia", "colonias", "parfum", "toilette", "edp", "edt", "fragrancia",
+            "fragrancias"}
+PRODUTOS = ROUPAS | CALCADOS | ACESSORIOS | PERFUMES
+
+OUTROS_ASSUNTOS = {
+    # casa e guarda-roupa
+    "organizador", "organizadora", "cabide", "cabides", "sapateira", "suporte", "expositor", "prateleira",
+    "difusor", "aromatizador", "ambiente", "amaciante", "sabao", "lava",
+    # pecas e consertos
+    "palmilha", "palmilhas", "cadarco", "cadarcos", "molde", "graxa", "pelicula",
+    # cuidados pessoais que nao sao perfume
+    "barba", "barbeador", "aparador", "depilador", "shampoo", "capilar", "suplemento",
+    # adulto
+    "peniano", "sexual", "erotico", "erotica", "sexy", "lubrificante", "vibrador", "afrodisiaco",
+    "feromonio", "feromonios",
+    # carro
+    "carro", "automotivo", "automotiva", "veicular", "capacete",
+    # Natal: mesma regra do Bolso Feliz
+    "natal", "natalino", "natalina", "natalinos", "natalinas", "noel",
+}
+
+
+# Expressoes que so fazem sentido juntas: "porta cartao" e carteira, mas "porta
+# relogio" e organizador; "corta vento" e jaqueta, mas "corta cabelo" nao.
+GUARDA = re.compile(r"\bporta (relogios?|perfumes?|oculos|joias?|bones?|gravatas?|sapatos?|tenis|meias?)\b")
+JUNTAR = ((re.compile(r"\bcorta ?vento\b"), "cortavento"), (re.compile(r"\bsegunda pele\b"), "segundapele"))
+
+
+def _normalizar(nome) -> str:
+    t = unicodedata.normalize("NFKD", str(nome or ""))
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    return " ".join(re.findall(r"[a-z0-9]+", t))
+
+
+def no_perfil(p: dict) -> bool:
+    nome = PERSONAGENS.sub(" ", _normalizar(p.get("productName")))
+    if GUARDA.search(nome) or "feminin" in nome:  # pega tambem "feminina3"
+        return False
+    for padrao, junto in JUNTAR:
+        nome = padrao.sub(junto, nome)
+    palavras = set(nome.split())
+    if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
+        return False
+    return bool(palavras & MASCULINO) and bool(palavras & PRODUTOS)

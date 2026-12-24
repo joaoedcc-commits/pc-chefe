@@ -1,0 +1,8 @@
+.env
+data/log.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+data/cache_busca.json
+data/ciclo.json
+apps/api/qrcode.html
