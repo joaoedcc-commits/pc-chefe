@@ -50,7 +50,7 @@ NICHOS = {
     # Moda cowboy (pedido do dono em 24/12/2026).
     "masc_cowboy": [
         "bota texana masculina", "calça jeans country masculina", "fivela country",
-        "chapéu cowboy", "boné country", "cinto country masculino",
+        "chapéu country masculino", "chapéu cowboy masculino", "boné country masculino", "cinto country masculino",
         "camisa country masculina", "botina country masculina",
     ],
     "masc_acessorios": [

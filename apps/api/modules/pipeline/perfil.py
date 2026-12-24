@@ -2,8 +2,8 @@
 
 A busca da Shopee e frouxa: "perfume masculino" traz perfume feminino e "camisa
 masculina" traz barbeador. Por isso o produto so passa quando o TITULO:
-  1. diz que e de homem (masculino, homem, men...), ou e fivela, chapeu, bone
-     ou cinto de estilo cowboy, que quase nunca trazem "masculino" no titulo;
+  1. diz que e de homem (masculino, homem, men...), ou e fivela, bone ou
+     cinto de estilo cowboy, que quase nunca trazem "masculino" no titulo;
   2. e roupa, calcado, acessorio de vestir ou perfume;
   3. nao cita mulher, crianca nem outro assunto.
 Na duvida, fica de fora. Comparacao por palavra inteira, sem acento.
@@ -22,7 +22,7 @@ PERSONAGENS = re.compile(r"\b(homem (aranha|de ferro|formiga)|(spider|iron|super
 FEMININO = {"feminino", "feminina", "femininos", "femininas", "fem", "mulher", "mulheres", "women",
             "womens", "woman", "femme", "menina", "meninas", "gestante", "vestido", "vestidos", "saia",
             "saias", "cropped", "calcinha", "calcinhas", "sutia", "sutias", "biquini", "her",
-            "cowgirl", "cowgirls", "boiadeira", "peoa"}
+            "cowgirl", "cowgirls", "gypsy", "boiadeira", "peoa"}
 
 INFANTIL = {"infantil", "infantis", "infanto", "juvenil", "crianca", "criancas", "kids", "bebe", "bebes",
             "baby", "menino", "meninos", "filho", "filhos", "brinquedo", "boneco", "pet", "cachorro"}
@@ -44,9 +44,11 @@ PRODUTOS = ROUPAS | CALCADOS | ACESSORIOS | PERFUMES
 
 COWBOY = {"cowboy", "country", "western", "texano", "texana", "texanos", "texanas", "rodeio", "peao",
           "boiadeiro", "boiadeiros", "sertanejo", "vaqueiro"}
-COWBOY_SEM_GENERO = {"fivela", "fivelas", "chapeu", "chapeus", "bone", "bones", "cinto", "cintos"}
+# Chapeu NAO entra aqui: sem "masculino" no titulo vinha muito chapeu feminino
+# (reclamacao do dono em 24/12/2026).
+COWBOY_SEM_GENERO = {"fivela", "fivelas", "bone", "bones", "cinto", "cintos"}
 # chapeu de festa e presilha de cabelo nao sao moda cowboy
-COWBOY_FORA = {"festa", "festas", "aniversario", "cabelo", "carnaval", "junina", "junino", "eva", "sapato"}
+COWBOY_FORA = {"chapeu", "chapeus", "gypsy", "strass", "floral", "flores", "castela", "lauana", "rosa", "pink", "festa", "festas", "aniversario", "cabelo", "carnaval", "junina", "junino", "eva", "sapato"}
 
 OUTROS_ASSUNTOS = {
     "fantasia", "fantasias",

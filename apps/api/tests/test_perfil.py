@@ -17,7 +17,7 @@ PASSA = [
     "Jaqueta Corta Vento Masculina", "Perfume Árabe Masculino 100ml EDP", "Deo Colônia Masculina Amadeirada",
     "Eau de Parfum for Men 100ml", "Camisa Segunda Pele Masculina", "Camiseta Masculina Unissex Oversized",
     "Camiseta Masculina Homem Aranha", "Bota Texana Masculina Bico Quadrado", "Fivela Country Touro Prata",
-    "Chapéu Cowboy Americano Preto", "Boné Country Aba Curva", "Cinto Country com Fivela Rodeio",
+    "Chapéu Cowboy Americano Preto Masculino", "Boné Country Aba Curva", "Cinto Country com Fivela Rodeio",
     "Calça Jeans Country Masculina", "Bracelete Masculino Aço Inox", "Kit Corrente + Pulseira Masculina Banhada",
     "Escapulário Masculino Prata",
 ]
@@ -27,6 +27,9 @@ BARRA = [
     "Perfume Body Mist Masculino",
     "Perfume Feminino Floral 100ml", "Perfume Masculino e Feminino Kit", "Vestido Longo Floral",
     "Perfume Importado 100ml", "Camiseta Básica Algodão", "Camiseta Infantil Masculina", "Tênis Masculino Infantil",
+    "Chapéu Country Gypsy palha durinha aba modelável praia rodeio sertanejo verão lançamento",
+    "Chapéu Country Americano Cowboy Rodeio Barretos Sertanejo", "Chapéu Cowboy Australiano Sertanejo Rodeio Agro Ana Castela",
+    "Chapéu Lauana Prado Cravo Sertanejo Barretos Club21 Country Unissex", "Boné Country Rosa Strass",
     "Bota Texana Feminina", "Bota Texana Country", "Chapéu Cowboy Festa Fantasia", "Chapéu Country Cowgirl",
     "Brinco Feminino Argola", "Corrente Portuguesa Dourada", "Fivela de Cabelo Country", "Chapéu Cowboy Infantil", "Fivela para Bolsa",
     "Camiseta Homem Aranha", "Barbeador Elétrico Masculino", "Máquina Corta Cabelo Masculino",
