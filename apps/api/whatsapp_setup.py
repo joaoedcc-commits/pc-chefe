@@ -69,7 +69,7 @@ def main():
             gid = os.environ.get("WHATSAPP_GROUP_ID", "")
             if not gid:
                 raise SystemExit("Preencha WHATSAPP_GROUP_ID no .env (use: python whatsapp_setup.py grupos)")
-            c.send_text(gid, "✅ Teste do sistema Moda Masculina. Se você recebeu isto, a conexão funciona!")
+            c.send_text(gid, "✅ Teste do sistema PC CHEFE. Se você recebeu isto, a conexão funciona!")
             print("Mensagem de teste enviada.")
         else:
             print(__doc__)
