@@ -48,11 +48,11 @@ def main():
             continue
         cands = [p for p in cands if float(p.get("priceDiscountRate") or 0) <= cap]
         cands = [p for p in cands if not _fora_do_perfil(p)]
-        aprovados = rank(cands, _filters(cfg), cfg.get("pesos"), top=8)
+        aprovados = rank(cands, _filters(cfg), cfg.get("pesos"), top=40 if so else 8)
         if not aprovados:
             vazios.append(nome)
         linhas.append(f"{nome}: candidatos={len(cands)} aprovados={len(aprovados)} | busca: {', '.join(rodizio.NICHOS[nome][:3])}")
-        for p in aprovados[:8]:
+        for p in aprovados[:40]:
             linhas.append(
                 "    - {} | R$ {} | com {:.0f}% | nota {} | {} vendas".format(
                     str(p.get("productName"))[:90], p.get("price"),

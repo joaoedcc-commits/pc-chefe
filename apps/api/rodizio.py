@@ -51,7 +51,7 @@ NICHOS = {
     "masc_cowboy": [
         "bota texana masculina", "calça jeans country masculina", "fivela country",
         "chapéu cowboy", "boné country", "cinto country masculino",
-        "camisa country masculina", "botina masculina",
+        "camisa country masculina", "botina country masculina",
     ],
     "masc_acessorios": [
         "relógio masculino", "carteira masculina", "cinto masculino", "boné masculino",
