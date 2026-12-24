@@ -134,7 +134,7 @@ def main():
         show(run_cycle(cfg, shopee, llm, wa, db, datetime.now(), send=True, group_id=group))
     elif cmd == "lista":
         agora = datetime.now()
-        if not (9 <= agora.hour < 21):
+        if not (12 <= agora.hour < 21):
             log.info("Fora da janela (%s). Lista nao envia.", agora.strftime("%d/%m %H:%M"))
             return
         show(run_lista(cfg, shopee, llm, wa, db, agora, send=True, group_id=group))

@@ -1,7 +1,7 @@
 {
     "modo": "automatico",
     "nome_do_grupo": "PC CHEFE",
-    "janela_inicio": "09:00",
+    "janela_inicio": "12:00",
     "janela_fim": "21:00",
     "mensagens_por_dia": 70,
     "variacao_minutos": 2,
