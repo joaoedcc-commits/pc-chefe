@@ -7,6 +7,8 @@ conversoes: 33
 
   21 conversoes vieram de link sem subId e produto nao reconhecido; nao entram no peso
 
+posts enviados no periodo: 8
+
 sem conversoes com nicho no periodo: o rodizio segue igual (pesos de base)
 
 sem resumo de cliques recente (data/cliques.json ate 7 dias): o peso usa conversao por post
