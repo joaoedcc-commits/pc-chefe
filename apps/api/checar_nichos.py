@@ -15,7 +15,7 @@ from modules.config import load_env  # noqa: E402
 
 load_env()
 from modules.pipeline.pipeline import _filters, collect_candidates, _fora_do_perfil  # noqa: E402
-from modules.scoring.scorer import rank  # noqa: E402
+from modules.scoring.scorer import is_eligible, rank  # noqa: E402
 from modules.settings import load_settings  # noqa: E402
 from modules.shopee.client import ShopeeClient  # noqa: E402
 from modules.whatsapp.imagem import baixar  # noqa: E402
@@ -60,6 +60,12 @@ def main():
                     p.get("ratingStar"), p.get("sales"),
                 )
             )
+        if so:  # por que o resto do nicho ficou de fora
+            for p in cands:
+                ok, motivo = is_eligible(p, _filters(cfg))
+                if not ok:
+                    linhas.append(f"    x {motivo}: {str(p.get('productName'))[:70]} | R$ {p.get('price')} | "
+                                  f"nota {p.get('ratingStar')} | {p.get('sales')} vendas")
         if aprovados:
             try:
                 b64, tipo = baixar(aprovados[0].get("imageUrl") or "")

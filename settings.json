@@ -26,7 +26,7 @@
     "cache_busca_minutos": 30,
     "comissao_minima": 0.05,
     "preco_minimo": 10,
-    "preco_maximo": 150,
+    "preco_maximo": 500,
     "nota_minima": 4.7,
     "vendas_minimas": 100,
     "nao_repetir_dias": 30,
