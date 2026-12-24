@@ -60,3 +60,22 @@ def test_rodizio_passa_por_todos_os_nichos_sem_mexer_no_settings(tmp_path, monke
     assert set(vistos) == set(rodizio.ORDEM)
     assert all(a != b for a, b in zip(vistos, vistos[1:]))
     assert (tmp_path / "settings.json").read_text(encoding="utf-8") == original
+
+
+@pytest.mark.parametrize("nome,preco", [
+    ("Kit 2 Perfumes Ferrari Black + Red Masculino 100ml", "34.13"), ("Perfume Masculino Arabe Asaad 100ml", 29.99),
+    ("Perfume Sauvage Dior Masculino 100ml", 89.9), ("KIT 5 PERFUMES MASCULINO IMPORTADO 100ML", 122.9),
+    ("Perfume Contratipo Scandal Masculino", 183), ("Perfumes Brand Collection Masculino 25ml", 48.95),
+])
+def test_barra_perfume_com_preco_de_imitacao(nome, preco):
+    assert not no_perfil({"productName": nome, "price": preco})
+
+
+@pytest.mark.parametrize("nome,preco", [
+    ("Miniatura Deo Colônia Masculino Kaiak Sonar 25 ml", 38.58), ("Le Parfum AUDACITY masculino 75ml", 35.9),
+    ("Perfume Deo Colônia Lescent N13 FEROCE PROVENCE Masculino", 49.9), ("Eudora Club 6 Voyage Deo-colônia Masculino", 112.99),
+    ("Nautica Voyage Masculino Eau de Toilette 100ml", 79.99), ("Perfume Dior Sauvage Masculino 60ml", 450),
+    ("Perfume Masculino Lattafa Asad 100ml", 189.9), ("Camisa Polo Lacoste Masculina", 59.9),
+])
+def test_perfume_legitimo_e_roupa_continuam(nome, preco):
+    assert no_perfil({"productName": nome, "price": preco})

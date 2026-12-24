@@ -11,6 +11,8 @@ Na duvida, fica de fora. Comparacao por palavra inteira, sem acento.
 import re
 import unicodedata
 
+from modules.pipeline.imitacao import parece_imitacao
+
 MASCULINO = {"masculino", "masculina", "masculinos", "masculinas", "masc", "homem", "homens",
              "men", "mens", "man", "male", "homme", "uomo", "him"}
 
@@ -92,6 +94,8 @@ def no_perfil(p: dict) -> bool:
         nome = padrao.sub(junto, nome)
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
+        return False
+    if palavras & PERFUMES and parece_imitacao(nome, p.get("price")):
         return False
     if palavras & COWBOY and palavras & COWBOY_SEM_GENERO and not palavras & COWBOY_FORA:
         return True
