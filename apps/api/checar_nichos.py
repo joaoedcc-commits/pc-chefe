@@ -28,7 +28,11 @@ def main():
     cap = float(cfg.get("desconto_maximo", 60))
     linhas, vazios = [], []
 
-    for nome in rodizio.ORDEM:
+    # python checar_nichos.py masc_cowboy -> confere so um nicho, sem gravar o relatorio
+    so = sys.argv[1] if len(sys.argv) > 1 else ""
+    ordem = [so] if so else rodizio.ORDEM
+
+    for nome in ordem:
         c = dict(cfg)
         c["palavras_de_busca"] = rodizio.NICHOS[nome]
         c["paginas_por_busca"] = 1  # checagem leve: 12 nichos x 8 palavras ja e muita chamada
@@ -64,12 +68,14 @@ def main():
                 linhas.append(f"    foto: FALHOU ({str(e)[:70]})")
 
     resumo = [
-        f"nichos: {len(rodizio.ORDEM)} | com produto aprovado: {len(rodizio.ORDEM) - len(vazios)}",
+        f"nichos: {len(ordem)} | com produto aprovado: {len(ordem) - len(vazios)}",
         ("sem produto: " + ", ".join(vazios)) if vazios else "todos os nichos com produto",
         "",
     ]
     texto = "\n".join(resumo + linhas)
     print(texto)
+    if so:
+        return
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "nichos.txt").write_text(texto + "\n", encoding="utf-8")
 

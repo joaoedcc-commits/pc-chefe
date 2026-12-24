@@ -4,6 +4,10 @@ name: Checar nichos
 # Nao envia nada no WhatsApp; so grava o relatorio em data/nichos.txt.
 on:
   workflow_dispatch:
+    inputs:
+      nicho:
+        description: "Deixe vazio para conferir todos, ou escreva um nicho (ex.: masc_cowboy)"
+        default: ""
   push:
     paths:
       - "apps/api/modules/**"
@@ -47,7 +51,9 @@ jobs:
 
       - name: Rodar a checagem
         working-directory: apps/api
-        run: python checar_nichos.py
+        env:
+          NICHO: ${{ inputs.nicho }}
+        run: python checar_nichos.py $NICHO
 
       - name: Guardar o relatorio no repositorio
         run: |

@@ -2,7 +2,8 @@
 
 A busca da Shopee e frouxa: "perfume masculino" traz perfume feminino e "camisa
 masculina" traz barbeador. Por isso o produto so passa quando o TITULO:
-  1. diz que e de homem (masculino, homem, men...);
+  1. diz que e de homem (masculino, homem, men...), ou e fivela, chapeu, bone
+     ou cinto de estilo cowboy, que quase nunca trazem "masculino" no titulo;
   2. e roupa, calcado, acessorio de vestir ou perfume;
   3. nao cita mulher, crianca nem outro assunto.
 Na duvida, fica de fora. Comparacao por palavra inteira, sem acento.
@@ -18,7 +19,8 @@ PERSONAGENS = re.compile(r"\b(homem (aranha|de ferro|formiga)|(spider|iron|super
 
 FEMININO = {"feminino", "feminina", "femininos", "femininas", "fem", "mulher", "mulheres", "women",
             "womens", "woman", "femme", "menina", "meninas", "gestante", "vestido", "vestidos", "saia",
-            "saias", "cropped", "calcinha", "calcinhas", "sutia", "sutias", "biquini", "her"}
+            "saias", "cropped", "calcinha", "calcinhas", "sutia", "sutias", "biquini", "her",
+            "cowgirl", "cowgirls", "boiadeira", "peoa"}
 
 INFANTIL = {"infantil", "infantis", "infanto", "juvenil", "crianca", "criancas", "kids", "bebe", "bebes",
             "baby", "menino", "meninos", "filho", "filhos", "brinquedo", "boneco", "pet", "cachorro"}
@@ -29,15 +31,22 @@ ROUPAS = {"camiseta", "camisetas", "camisa", "camisas", "polo", "polos", "regata
           "blazer", "terno", "ternos", "colete", "cortavento", "agasalho", "conjunto", "conjuntos", "pijama",
           "pijamas", "roupao", "cueca", "cuecas", "meia", "meias", "segundapele", "gravata", "gravatas"}
 CALCADOS = {"tenis", "sapatenis", "sapato", "sapatos", "chinelo", "chinelos", "sandalia", "bota", "botas",
-            "botina", "coturno", "mocassim", "papete", "slide"}
+            "botina", "botinas", "coturno", "mocassim", "papete", "slide"}
 ACESSORIOS = {"relogio", "relogios", "smartwatch", "carteira", "carteiras", "cinto", "cintos", "bone",
-              "bones", "chapeu", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel",
+              "bones", "chapeu", "chapeus", "fivela", "fivelas", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel",
               "alianca", "bolsa", "pochete", "mochila", "necessaire", "suspensorio"}
 PERFUMES = {"perfume", "perfumes", "colonia", "colonias", "parfum", "toilette", "edp", "edt", "fragrancia",
             "fragrancias"}
 PRODUTOS = ROUPAS | CALCADOS | ACESSORIOS | PERFUMES
 
+COWBOY = {"cowboy", "country", "western", "texano", "texana", "texanos", "texanas", "rodeio", "peao",
+          "boiadeiro", "boiadeiros", "sertanejo", "vaqueiro"}
+COWBOY_SEM_GENERO = {"fivela", "fivelas", "chapeu", "chapeus", "bone", "bones", "cinto", "cintos"}
+# chapeu de festa e presilha de cabelo nao sao moda cowboy
+COWBOY_FORA = {"festa", "festas", "aniversario", "cabelo", "carnaval", "junina", "junino", "eva", "sapato"}
+
 OUTROS_ASSUNTOS = {
+    "fantasia", "fantasias",
     # casa e guarda-roupa
     "organizador", "organizadora", "cabide", "cabides", "sapateira", "suporte", "expositor", "prateleira",
     "difusor", "aromatizador", "ambiente", "amaciante", "sabao", "lava",
@@ -76,4 +85,6 @@ def no_perfil(p: dict) -> bool:
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
+    if palavras & COWBOY and palavras & COWBOY_SEM_GENERO and not palavras & COWBOY_FORA:
+        return True
     return bool(palavras & MASCULINO) and bool(palavras & PRODUTOS)

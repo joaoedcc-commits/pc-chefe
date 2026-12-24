@@ -16,11 +16,15 @@ PASSA = [
     "Tênis Masculino Casual Leve", "Carteira Masculina Porta Cartão Couro", "Relógio Masculino Quartz",
     "Jaqueta Corta Vento Masculina", "Perfume Árabe Masculino 100ml EDP", "Deo Colônia Masculina Amadeirada",
     "Eau de Parfum for Men 100ml", "Camisa Segunda Pele Masculina", "Camiseta Masculina Unissex Oversized",
-    "Camiseta Masculina Homem Aranha",
+    "Camiseta Masculina Homem Aranha", "Bota Texana Masculina Bico Quadrado", "Fivela Country Touro Prata",
+    "Chapéu Cowboy Americano Preto", "Boné Country Aba Curva", "Cinto Country com Fivela Rodeio",
+    "Calça Jeans Country Masculina",
 ]
 BARRA = [
     "Perfume Feminino Floral 100ml", "Perfume Masculino e Feminino Kit", "Vestido Longo Floral",
     "Perfume Importado 100ml", "Camiseta Básica Algodão", "Camiseta Infantil Masculina", "Tênis Masculino Infantil",
+    "Bota Texana Feminina", "Bota Texana Country", "Chapéu Cowboy Festa Fantasia", "Chapéu Country Cowgirl",
+    "Fivela de Cabelo Country", "Chapéu Cowboy Infantil", "Fivela para Bolsa",
     "Camiseta Homem Aranha", "Barbeador Elétrico Masculino", "Máquina Corta Cabelo Masculino",
     "Porta Relógio Masculino 6 Lugares", "Organizador de Perfumes Masculino", "Óculos de Sol masculino e feminina3", "Shampoo Masculino Anticaspa",
     "Anel Peniano Masculino", "Air Fryer 4L", "Conjunto Tal Pai Tal Filho Masculino",
