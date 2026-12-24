@@ -53,7 +53,7 @@ class ShopeeClient:
             errors = data.get("errors")
             if errors:
                 code = (errors[0].get("extensions") or {}).get("code")
-                if code == 10030 and attempt < retries - 1:  # rate limit
+                if code in (10030, 10000) and attempt < retries - 1:  # limite ou falha passageira da Shopee
                     time.sleep(2 ** attempt)
                     continue
                 raise ShopeeError(errors[0].get("message", "Erro na API"))

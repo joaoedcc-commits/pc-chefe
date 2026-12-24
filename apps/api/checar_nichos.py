@@ -48,10 +48,10 @@ def main():
         if not aprovados:
             vazios.append(nome)
         linhas.append(f"{nome}: candidatos={len(cands)} aprovados={len(aprovados)} | busca: {', '.join(rodizio.NICHOS[nome][:3])}")
-        for p in aprovados[:3]:
+        for p in aprovados[:8]:
             linhas.append(
                 "    - {} | R$ {} | com {:.0f}% | nota {} | {} vendas".format(
-                    str(p.get("productName"))[:55], p.get("price"),
+                    str(p.get("productName"))[:90], p.get("price"),
                     float(p.get("commissionRate") or 0) * 100,
                     p.get("ratingStar"), p.get("sales"),
                 )
