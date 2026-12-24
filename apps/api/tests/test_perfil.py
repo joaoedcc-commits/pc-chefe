@@ -22,6 +22,9 @@ PASSA = [
     "Escapulário Masculino Prata",
 ]
 BARRA = [
+    "KIT BODY SPLASH MASCULINO BARBARIUS E MIDTOWN 200ML - PRIMACIAL PERFUME", "Bodysplash Masculino Perfume",
+    "Body-Splash Homem Colônia", "Kit Perfume Masculino + Body Splach", "Splash Corporal Masculino Perfume",
+    "Perfume Body Mist Masculino",
     "Perfume Feminino Floral 100ml", "Perfume Masculino e Feminino Kit", "Vestido Longo Floral",
     "Perfume Importado 100ml", "Camiseta Básica Algodão", "Camiseta Infantil Masculina", "Tênis Masculino Infantil",
     "Bota Texana Feminina", "Bota Texana Country", "Chapéu Cowboy Festa Fantasia", "Chapéu Country Cowgirl",

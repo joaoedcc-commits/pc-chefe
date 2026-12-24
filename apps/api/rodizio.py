@@ -14,7 +14,7 @@ NICHOS = {
     "masc_perfumes": [
         "perfume masculino", "perfume masculino importado", "perfume árabe masculino",
         "colônia masculina", "deo parfum masculino", "kit perfume masculino",
-        "perfume masculino 100ml", "body spray masculino",
+        "perfume masculino 100ml", "perfume masculino amadeirado",
     ],
     "masc_camisetas": [
         "camiseta masculina", "kit camiseta masculina", "camiseta oversized masculina",

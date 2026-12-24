@@ -71,6 +71,11 @@ GUARDA = re.compile(r"\bporta (relogios?|perfumes?|oculos|joias?|bones?|gravatas
 JUNTAR = ((re.compile(r"\bcorta ?vento\b"), "cortavento"), (re.compile(r"\bsegunda pele\b"), "segundapele"))
 
 
+# Nenhum body splash (pedido do dono em 24/12/2026), nem em kit, nem com erro de
+# escrita: "body splash", "bodysplash", "body splach", "splash corporal", "body mist".
+BODY_SPLASH = re.compile(r"e?spl[ae](sh|ch|s|x)\b|\bbod[yi] ?(spash|mist)")
+
+
 def _normalizar(nome) -> str:
     t = unicodedata.normalize("NFKD", str(nome or ""))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
@@ -79,6 +84,8 @@ def _normalizar(nome) -> str:
 
 def no_perfil(p: dict) -> bool:
     nome = PERSONAGENS.sub(" ", _normalizar(p.get("productName")))
+    if BODY_SPLASH.search(nome):
+        return False
     if GUARDA.search(nome) or "feminin" in nome:  # pega tambem "feminina3"
         return False
     for padrao, junto in JUNTAR:
