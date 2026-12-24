@@ -10,7 +10,7 @@ def _hhmm(texto):
 
 def effective_times(now, cfg) -> dict:
     """Gera os horários do dia a partir de janela_inicio/janela_fim e
-    mensagens_por_hora (ou da lista 'horarios', se fornecida).
+    mensagens_por_hora ou mensagens_por_dia (ou da lista 'horarios', se fornecida).
     Cada mensagem recebe um pequeno atraso aleatório (fixo para o dia),
     para não parecer robô."""
     variacao = int(cfg.get("variacao_minutos", 0))
@@ -20,12 +20,14 @@ def effective_times(now, cfg) -> dict:
     else:
         inicio = cfg.get("janela_inicio", "09:00")
         fim = cfg.get("janela_fim", "22:00")
-        por_hora = int(cfg.get("mensagens_por_hora", 1))
         hi, mi = _hhmm(inicio)
         hf, mf = _hhmm(fim)
         total_min = (hf * 60 + mf) - (hi * 60 + mi)
         horas = max(1, total_min // 60)
-        qtd = max(1, por_hora * horas)
+        if "mensagens_por_hora" in cfg:
+            qtd = max(1, int(cfg["mensagens_por_hora"]) * horas)
+        else:  # total do dia, espalhado por igual na janela
+            qtd = max(1, int(cfg.get("mensagens_por_dia") or horas))
         # distribui os slots de forma uniforme na janela
         if total_min <= 0:
             horarios = [inicio]

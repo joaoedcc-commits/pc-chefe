@@ -113,3 +113,9 @@ def test_link_curto_cai_para_so_o_nicho_se_shopee_recusar_dois():
     assert r["status"] == "enviado"
     assert len(sh.subs) == 2 and len(sh.subs[1]) == 1
     assert r["link"] == "https://s.shopee.com.br/curto"
+
+
+def test_total_por_dia_espalhado_na_janela():
+    cfg = {"janela_inicio": "09:00", "janela_fim": "21:00", "mensagens_por_dia": 70, "variacao_minutos": 2}
+    eff = sorted(effective_times(datetime(2026, 12, 25), cfg).values())
+    assert len(eff) == 70 and eff[0].hour == 9 and eff[-1].hour == 20
