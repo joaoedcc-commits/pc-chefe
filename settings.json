@@ -3,9 +3,9 @@
     "nome_do_grupo": "PC CHEFE",
     "janela_inicio": "09:00",
     "janela_fim": "23:00",
-    "mensagens_por_hora": 10,
+    "mensagens_por_hora": 7,
     "variacao_minutos": 2,
-    "tolerancia_minutos": 30,
+    "tolerancia_minutos": 10,
     "intervalo_minimo_minutos": 3,
     "dias_da_semana": [
         0,
