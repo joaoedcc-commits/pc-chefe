@@ -1,49 +1,103 @@
-nichos: 10 | com produto aprovado: 9
-sem produto: masc_perfumes
+nichos: 10 | com produto aprovado: 10
+todos os nichos com produto
 
-masc_perfumes: ERRO busca falhou (perfume masculino p1: error [10000]: System Error)
-masc_camisetas: candidatos=68 aprovados=8 | busca: camiseta masculina, kit camiseta masculina, camiseta oversized masculina
-    - Camiseta Cotton 40.1 Peruana Algodão Elastano Masculino | R$ 43.9 | com 16% | nota 4.9 | 1661 vendas
-    - Camiseta Oversized Texturizada Casual Básica Lisa Reta  | R$ 49.9 | com 21% | nota 4.9 | 1491 vendas
-    - Camiseta Oversized Masculina Básica 100% Algodão Fio 30 | R$ 49.9 | com 21% | nota 4.9 | 546 vendas
-    foto: OK image/jpeg 394 KB
-masc_camisas: candidatos=63 aprovados=8 | busca: camisa polo masculina, camisa social masculina, camisa linho masculina
+masc_perfumes: candidatos=137 aprovados=8 | busca: perfume masculino, perfume masculino importado, perfume árabe masculino
+    - KIT BODY SPLASH MASCULINO BARBARIUS E MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO | R$ 84.9 | com 16% | nota 4.8 | 1912 vendas
+    - BODY SPLASH MASCULINO VIBRATION 200ML - PRIMACIAL PERFUME CÍTRICO | R$ 45.9 | com 16% | nota 4.8 | 6119 vendas
+    - Le Parfum AUDACITY masculino 75ml | R$ 35.9 | com 17% | nota 4.8 | 1946 vendas
+    - Perfume Masculino 521 Vip Black Deo Colônia 15ml - Alta Fixação Perfume de bolsa | R$ 32.5 | com 30% | nota 4.9 | 244 vendas
+    - KIT BODY SPLASH MASCULINO VIBRATION + BLUNN + INFALÍVEL FERO 200ML - PERFUME CÍTRICO AMADE | R$ 114.9 | com 16% | nota 4.8 | 492 vendas
+    - BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO | R$ 34.7 | com 16% | nota 4.7 | 2554 vendas
+    - Kit 2 Perfumes Masculinos 100ml Fragrância Amadeirada Sofisticada Marcante Intensa Longa D | R$ 35.54 | com 23% | nota 4.7 | 324 vendas
+    - Perfume Deo Colônia Lescent N13 FEROCE PROVENCE Masculino | R$ 49.9 | com 28% | nota 4.8 | 735 vendas
+    foto: OK image/jpeg 532 KB
+masc_camisetas: candidatos=108 aprovados=8 | busca: camiseta masculina, kit camiseta masculina, camiseta oversized masculina
+    - Kit 2 Camisetas Peruana Cotton 40.1 Premium Algodão Elastano Masculino Premium | R$ 74.9 | com 16% | nota 4.9 | 3399 vendas
+    - Kit 2 Camiseta Masculina Texturizada Canelada Premium Camisa Masculina Tshirt Elegante Mod | R$ 59.97 | com 19% | nota 4.8 | 2440 vendas
+    - Kit com 3 Camisetas Masculinas Segunda Pele Proteção UV Térmica | R$ 64.9 | com 21% | nota 4.7 | 893 vendas
+    - Kit 4 Camiseta Dry Masculina Manga Curta Fitness Academia Corrida CrossFit Poliester Premi | R$ 68.94 | com 16% | nota 4.8 | 1024 vendas
+    - Camiseta Cotton 40.1 Peruana Algodão Elastano Masculino Lisa Premium | R$ 43.9 | com 16% | nota 4.9 | 1661 vendas
+    - Camiseta Oversized Texturizada Casual Básica Lisa Reta  Camisa Masculina Luxo Plus Size La | R$ 49.9 | com 21% | nota 4.9 | 1491 vendas
+    - Camiseta Oversized Masculina Básica 100% Algodão Fio 30.1 – BRUNX | R$ 49.9 | com 21% | nota 4.9 | 546 vendas
+    - Kit 3 Camisas Paris Masculinas 100% Algodão Premium Camiseta Estampada Malha Premium | R$ 61.14 | com 16% | nota 4.8 | 1741 vendas
+    foto: OK image/jpeg 538 KB
+masc_camisas: candidatos=136 aprovados=8 | busca: camisa polo masculina, camisa social masculina, camisa linho masculina
+    - Camisa Social Masculina Manga Longa Manga Curta Opcional Não amassa Algodão Slim Estilosas | R$ 79.8 | com 19% | nota 4.9 | 1875 vendas
     - Kit 3 Camisetas Masculinas Premium Polo Wear Sortido | R$ 109.99 | com 26% | nota 4.9 | 3480 vendas
-    - Camisa Polo Masculina Dry Fit Malha Fria Gelada Poliami | R$ 41.91 | com 18% | nota 4.9 | 1703 vendas
+    - Camisa Social Masculina Manga Longa Não Amassa Slim Estilosa BROSSARD Blusa Respirável Imp | R$ 129 | com 18% | nota 4.9 | 923 vendas
+    - Camisa Polo Masculina Dry Fit Malha Fria Gelada Poliamida Não Amassa Premium | R$ 41.91 | com 18% | nota 4.9 | 1703 vendas
+    - BROSSARD Camisa Social Masculina Manga Curta Slim Fit Blusa Não amassa Algodão Trabalho e  | R$ 79.8 | com 18% | nota 4.9 | 606 vendas
     - Camisa Polo Paris de Manga Curta Masculina, Casual | R$ 49.5 | com 17% | nota 4.9 | 1239 vendas
-    foto: OK image/jpeg 101 KB
-masc_calcas: candidatos=33 aprovados=8 | busca: calça jeans masculina, calça masculina, calça cargo masculina
-    - Calça Jeans Baggy Masculina Balão Larga Carpenter Stree | R$ 68.9 | com 21% | nota 4.7 | 2334 vendas
-    - Calça Jogger Masculina Sarja Jeans 4 Bolsos Punho Elást | R$ 49.9 | com 17% | nota 4.7 | 2227 vendas
-    - Calça Balão Jeans Baggy Masculina Boca Larga Streetwear | R$ 54.9 | com 21% | nota 4.7 | 1269 vendas
+    - Camisa Slim Social Masculina Spandex | R$ 75.9 | com 16% | nota 4.9 | 995 vendas
+    - Camisa Polo Masculina em Tecido Gelado Elastico | R$ 37 | com 16% | nota 4.8 | 3978 vendas
+    foto: OK image/jpeg 571 KB
+masc_calcas: candidatos=100 aprovados=8 | busca: calça jeans masculina, calça masculina, calça cargo masculina
+    - Calça Jeans Baggy Masculina Balão Larga Carpenter Streetwear Skatista Wide Leg Premium Cas | R$ 68.9 | com 21% | nota 4.7 | 2334 vendas
+    - Calça Masculina Alfaiataria Social Slim Premium Casual Terno Esporte Fino Lycra | R$ 60.9 | com 16% | nota 4.8 | 3200 vendas
+    - Calça Masculina Jogger Poliamida C/Elastano Esportiva Academia Slim Treino | R$ 49.15 | com 18% | nota 4.8 | 4911 vendas
+    - Kit 2 Calças Jogger Masculina Tactel com Elastano Bolso Zíper Academia Treino Corrida Seca | R$ 79.9 | com 21% | nota 4.9 | 1829 vendas
+    - Calça Jogger Masculina Sarja Jeans 4 Bolsos Punho Elástico Cintura Ajustável Casual Street | R$ 49.9 | com 17% | nota 4.7 | 2227 vendas
+    - Calça Balão Jeans Baggy Masculina Boca Larga Streetwear Oversized Premium Casual Hip Hop S | R$ 54.9 | com 21% | nota 4.7 | 1269 vendas
+    - Calça Jogger Masculina Linha Premium Sarja com Punho Cintura Ajustável Casual Moda Masculi | R$ 49.9 | com 17% | nota 4.7 | 1026 vendas
+    - Calça Balão Jeans Masculina Baggy Boca Larga Streetwear  Skatista Oversized Moda Urbana Ca | R$ 54.9 | com 26% | nota 4.7 | 316 vendas
     foto: OK image/jpeg 542 KB
-masc_bermudas: candidatos=57 aprovados=8 | busca: bermuda masculina, short masculino, bermuda jeans masculina
-    - Kit 3 Shorts de Tactel Com Elastano Masculino Básico Li | R$ 74.9 | com 19% | nota 4.8 | 8482 vendas
-    - KIT 3 Bermuda Masculina Importada Seda Gelada Elastano  | R$ 102.99 | com 19% | nota 4.9 | 7076 vendas
-    - Bermuda Jeans Masculina Destroyed Rasgada Premium Fashi | R$ 38 | com 20% | nota 4.8 | 945 vendas
+masc_bermudas: candidatos=152 aprovados=8 | busca: bermuda masculina, short masculino, bermuda jeans masculina
+    - Kit 3 Shorts de Tactel Com Elastano Masculino Básico Liso Moda Praia do P ao G1 | R$ 74.9 | com 19% | nota 4.8 | 8482 vendas
+    - KIT 3 Bermuda Masculina Importada Seda Gelada Elastano Secagem Rápida Bolsos com Zíper | R$ 102.99 | com 19% | nota 4.9 | 7076 vendas
+    - Bermuda Jeans Masculina Destroyed Rasgada Premium Fashion Casual Moda Verão 2026 Confortáv | R$ 38 | com 20% | nota 4.8 | 945 vendas
+    - KIT 3 Bermuda Tactel Shorts Masculino Plus Size Básico Liso Academia Cordão Praia Mauricin | R$ 44.68 | com 18% | nota 4.8 | 1807 vendas
+    - Froog Bermuda Short Masculino Esportivo c/Elastano 3 Bolsos Zíper Dry Fit Leve Respirável  | R$ 39.99 | com 12% | nota 4.9 | 10230 vendas
+    - Bermuda Short Masculino  Praia 2 Bolsos Zíper Secagem Rápida | R$ 35.87 | com 19% | nota 4.9 | 9724 vendas
+    - Kit 06 Bermudas Masculinas Básicas - DryFit - Malha Leve e Confortável - Pronta Entrega Or | R$ 79.99 | com 11% | nota 4.8 | 2535 vendas
+    - Bermuda Masculina Tactel Cargo Premium Techwear Streetwear com Bolso Zíper | R$ 39.5 | com 19% | nota 4.8 | 6953 vendas
     foto: OK image/jpeg 285 KB
-masc_casacos: candidatos=13 aprovados=8 | busca: jaqueta masculina, moletom masculino, blusa de frio masculina
-    - Kit Conjunto Camiseta e Calça moletom Moda masculina ca | R$ 69.9 | com 17% | nota 4.9 | 783 vendas
-    - Kit Conjunto Camiseta e Calça moletom Moda masculina ca | R$ 119.92 | com 14% | nota 4.9 | 994 vendas
-    - Bermuda Moletom Masculina Lisa Sem Estampa Short Algodã | R$ 29.9 | com 14% | nota 4.8 | 779 vendas
-    foto: OK image/jpeg 78 KB
-masc_conjuntos: candidatos=15 aprovados=8 | busca: conjunto masculino, conjunto moletom masculino, conjunto bermuda e camiseta masculino
-    - Conjunto Camisa e Short liso Adulto Masculino Tecido de | R$ 78.57 | com 13% | nota 4.8 | 2016 vendas
-    - Corrente Masculina 70cm Cruz + pulseira | Banhada a Our | R$ 31.9 | com 21% | nota 4.9 | 1348 vendas
-    - Conjunto camiseta e shorts moletinho masculino | R$ 94.9 | com 11% | nota 4.9 | 1012 vendas
-    foto: OK image/jpeg 51 KB
-masc_intima: candidatos=39 aprovados=8 | busca: cueca boxer masculina, kit cueca masculina, meia masculina
-    - Kit 6 Cuecas Boxer Reebok Masculina Original Lisa Micro | R$ 69.9 | com 19% | nota 4.8 | 6262 vendas
-    - Kit 5 Cuecas Boxer Basic Lisa 100% Algodão Masculina Fo | R$ 52.9 | com 19% | nota 4.7 | 3946 vendas
+masc_casacos: candidatos=66 aprovados=8 | busca: jaqueta masculina, moletom masculino, blusa de frio masculina
+    - Jaqueta Corta Vento Masculino Plus Size Impermeável Liso | R$ 39.9 | com 21% | nota 4.7 | 1395 vendas
+    - Sueter Masculino Lã Tricot Xadrez Blusa de Frio de Tricô Manga Longa Básica Elegante Confo | R$ 74.8 | com 20% | nota 4.9 | 362 vendas
+    - Kit Conjunto Camiseta e Calça moletom Moda masculina camiseta casual Paris Malha Algodão + | R$ 69.9 | com 17% | nota 4.9 | 783 vendas
+    - Jaqueta Masculina Courino Impermeável Motoqueiro Casaco Inverno | R$ 79.99 | com 18% | nota 4.8 | 616 vendas
+    - Jaqueta Masculina Courino Couro PU Casaco Motoqueiro Blusa Frio Leve Casual Impermeavel In | R$ 71 | com 16% | nota 4.8 | 914 vendas
+    - Jaqueta Termica Masculina Malha com Elastano | R$ 68.9 | com 19% | nota 4.8 | 289 vendas
+    - jaqueta Puffer Matelassê Masculina Capuz Removivel impermeável | R$ 59.9 | com 16% | nota 4.9 | 434 vendas
+    - Jaqueta Corta Vento Adulto Masculina – Impermeável com Capuz | R$ 39.9 | com 21% | nota 4.7 | 418 vendas
+    foto: OK image/jpeg 490 KB
+masc_conjuntos: candidatos=44 aprovados=8 | busca: conjunto masculino, conjunto moletom masculino, conjunto bermuda e camiseta masculino
+    - Kit 2 Camisetas Peruana Cotton 40.1 Premium Algodão Elastano Masculino Premium | R$ 74.9 | com 16% | nota 4.9 | 3399 vendas
+    - Conjunto Camisa e Short liso Adulto Masculino Tecido de Crinpinho | R$ 78.57 | com 13% | nota 4.8 | 2016 vendas
+    - Corrente Masculina 70cm Cruz + pulseira | Banhada a Ouro 18k Premium | R$ 31.9 | com 21% | nota 4.9 | 1348 vendas
+    - Camiseta Cotton 40.1 Peruana Algodão Elastano Masculino Lisa Premium | R$ 43.9 | com 16% | nota 4.9 | 1661 vendas
+    - Camiseta Masculina Slim Fit Gola Média Básica Algodão Premium Casual Elegante Confortável | R$ 39.9 | com 17% | nota 4.9 | 2541 vendas
+    - Kit 3 camisas Camiseta Polo Manga Curta Com Ziper Masculina Malha Canelada | R$ 98.28 | com 11% | nota 4.8 | 4609 vendas
+    - Camiseta Masculina Importada Bo..os Camisa 100% Algodão Moda Verão Gola Reforçada Premium | R$ 19.99 | com 10% | nota 4.8 | 9885 vendas
+    - Pijama Masculino Verão Malha Premium | Conjunto Fresco e Confortável | R$ 40.9 | com 14% | nota 4.7 | 869 vendas
+    foto: OK image/jpeg 538 KB
+masc_intima: candidatos=43 aprovados=8 | busca: cueca boxer masculina, kit cueca masculina, meia masculina
+    - Kit 6 Cuecas Boxer Reebok Masculina Original Lisa Microfibra | R$ 69.9 | com 19% | nota 4.8 | 6262 vendas
+    - Kit 5 Cuecas Boxer Basic Lisa 100% Algodão Masculina Forro Duplo Costura Tripla Sortido | R$ 52.9 | com 19% | nota 4.7 | 3946 vendas
     - Kit 10 Cuecas Boxer Polo Wear Masculina Microfibra Sort | R$ 118.9 | com 19% | nota 4.8 | 1745 vendas
+    - Kit 10 Cuecas Boxer Masculinas PoloWear Microfibra Sortidas | R$ 118.9 | com 19% | nota 4.9 | 1803 vendas
+    - Kit 4 Cuecas Boxer Lupo Microfibra Poliamida Sem Costura Confortável Cueca Masculina Pacot | R$ 99.99 | com 10% | nota 4.9 | 1866 vendas
+    - Kit 5 ou 10 Cueca Boxer men cueca Masculina Microfibra Premium cueca men box conforto e qu | R$ 26.86 | com 14% | nota 4.8 | 4748 vendas
+    - Kit 4 Cuecas Boxer Masculina Up Underwear Cotton Algodão Masculina Sortido | R$ 59.9 | com 19% | nota 4.7 | 2223 vendas
+    - Meias Masculinas Cano Alto Macias e Resistentes | R$ 21.99 | com 22% | nota 4.9 | 2672 vendas
     foto: OK image/jpeg 432 KB
-masc_calcados: candidatos=61 aprovados=8 | busca: tênis masculino, sapatênis masculino, chinelo masculino
-    - Chinelo Asuna Super Confortável Nuvem Masculino Antider | R$ 44.4 | com 23% | nota 4.7 | 3009 vendas
-    - Tênis Masculino Sapatênis Social Estiloso Casual Dia a  | R$ 59 | com 22% | nota 4.9 | 510 vendas
+masc_calcados: candidatos=70 aprovados=8 | busca: tênis masculino, sapatênis masculino, chinelo masculino
+    - Tenis Masculino Escolar Academia Corrida Original FREEDOM Corrida Caminhada Lançamento EXC | R$ 44.99 | com 22% | nota 4.8 | 861 vendas
+    - Chinelo Asuna Super Confortável Nuvem Masculino Antiderrapante Nova Moda 2025 | R$ 44.4 | com 23% | nota 4.7 | 3009 vendas
+    - Tênis Masculino Sapatênis Social Estiloso Casual Dia a Dia Confortável Urban  Moderno | R$ 59 | com 22% | nota 4.9 | 510 vendas
     - Chinelo Masculino de Dedo Soft Conforto EVA | R$ 46.99 | com 16% | nota 4.9 | 1454 vendas
-    foto: OK image/jpeg 201 KB
-masc_acessorios: candidatos=27 aprovados=8 | busca: relógio masculino, carteira masculina, cinto masculino
-    - ROOGEN Relógio De Pulso Para masculino À Prova D'água D | R$ 49.99 | com 16% | nota 4.9 | 1747 vendas
-    - VETRA Relógio Masculino Original Relogio Luxo a Prova d | R$ 79.9 | com 11% | nota 4.9 | 2567 vendas
-    - Boné NY Destroyed Aba Curva Ajustável Unissex Streetwea | R$ 38.8 | com 16% | nota 4.9 | 1648 vendas
+    - Sapato Social Masculino 836 Preto E Marrom Casamento Uniforme Com Elástico Promoção | R$ 59.9 | com 17% | nota 4.9 | 566 vendas
+    - Sapato Social Masculino Couro Sintético Confortável Antiderrapante | R$ 59.99 | com 15% | nota 4.7 | 1349 vendas
+    - Tênis Masculino Casual Branco Dia a Dia Confortável Premium | Promoção | R$ 38.9 | com 14% | nota 4.8 | 4604 vendas
+    - Chinelo Kenner New Summer Masculino Original | R$ 91.9 | com 16% | nota 4.9 | 2036 vendas
+    foto: OK image/jpeg 61 KB
+masc_acessorios: candidatos=79 aprovados=8 | busca: relógio masculino, carteira masculina, cinto masculino
+    - ROOGEN Relógio De Pulso Para masculino À Prova D'água De Moda De Lux | R$ 49.99 | com 16% | nota 4.9 | 1747 vendas
+    - VETRA Relógio Masculino Original Relogio Luxo a Prova d Água Presente para Homem Aço Inoxi | R$ 79.9 | com 11% | nota 4.9 | 2567 vendas
+    - Sapato Social Masculino Confortável Elegante com Carteira Cinto e Relógio DIRETO DA FÁBRIC | R$ 59.99 | com 11% | nota 4.8 | 1980 vendas
+    - Relógio De Pulso Digital à Pprova De água Para Homem Cronógrafo LED Pulseira Desportiva Ca | R$ 27.99 | com 14% | nota 4.8 | 1365 vendas
+    - Óculos de Sol Masculino Metal Lente UV400 Esportivo | R$ 33.9 | com 16% | nota 4.8 | 616 vendas
+    - Óculos de Sol Masculino Ferro Alta Qualidade dark ruby | R$ 53.99 | com 20% | nota 4.9 | 1292 vendas
+    - Óculos Sol Masculino Vintage Retro Proteção Quadrado UV400 | R$ 23.9 | com 14% | nota 4.9 | 640 vendas
+    - Cinto Masculino Couro Social Com Fivela Modelo Catraca Metal Automatica Qualidade Superior | R$ 24.98 | com 14% | nota 4.9 | 406 vendas
     foto: OK image/jpeg 101 KB
