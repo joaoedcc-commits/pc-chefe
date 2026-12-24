@@ -4,6 +4,7 @@
   python robo.py enviar-um  -> monta e ENVIA uma mensagem agora ao grupo do .env
   python robo.py rodar      -> fica ligado e publica nos horários do settings.json
   python robo.py ciclo      -> faz UMA verificação (para agendador externo, ex.: GitHub Actions)
+  python robo.py conferir-grupo -> confere se o ID cadastrado e do grupo certo (não envia)
   python robo.py historico  -> mostra as últimas publicações
   python robo.py ml-testar  -> monta UMA mensagem do Mercado Livre e mostra (não envia)
 """
@@ -24,7 +25,7 @@ from modules.config import load_env
 
 load_env()
 from modules.copywriter.writer import make_llm  # noqa: E402
-from modules.db.store import Store  # noqa: E402
+from modules.db.store import Store, normalizar_nome  # noqa: E402
 from modules.pipeline.lista import run_lista
 from modules.pipeline.mercadolivre import carregar as carregar_ml, run_ml, vez_do_ml  # noqa: E402
 from modules.pipeline.pipeline import run_cycle  # noqa: E402
@@ -67,6 +68,19 @@ def show_ml(r: dict):
     print(f"Resultado: {r['status']}")
 
 
+def conferir_grupo(wa, group, esperado) -> str:
+    """Devolve "" quando o ID cadastrado e do grupo esperado; senao, o motivo.
+
+    O log do GitHub e publico: nunca mostra ID, token nem nome de outros grupos.
+    """
+    achados = [g for g in wa.groups() if g["id"] and g["id"] == group]
+    if not achados:
+        return "o ID cadastrado nao aparece entre os grupos deste numero de WhatsApp"
+    if normalizar_nome(achados[0]["nome"]) != normalizar_nome(esperado):
+        return f"o ID cadastrado e de outro grupo, nao do {esperado}"
+    return ""
+
+
 def rodada(cfg, shopee, llm, wa, db, now, group, slot):
     """Uma publicacao: do Mercado Livre quando for a vez dele, senao da Shopee."""
     ml = carregar_ml()
@@ -90,7 +104,7 @@ def main():
         for h in db.history():
             print(f"{h['created_at']} | {h['status']:<11} | {h['name'] or '-'} | R$ {h['price'] or '-'} | {h['style'] or ''} {h['error'] or ''} {('foto:' + h['foto']) if h['foto'] else ''}")
         return
-    if cmd not in ("testar", "enviar-um", "rodar", "ciclo", "lista", "ml-testar"):
+    if cmd not in ("testar", "enviar-um", "rodar", "ciclo", "lista", "ml-testar", "conferir-grupo"):
         print(__doc__); return
 
     cfg = load_settings()
@@ -102,6 +116,14 @@ def main():
     group = os.environ.get("WHATSAPP_GROUP_ID", "")
     if cmd not in ("testar", "ml-testar") and not group:
         raise SystemExit("Preencha WHATSAPP_GROUP_ID no .env")
+
+    if cmd in ("enviar-um", "conferir-grupo"):
+        motivo = conferir_grupo(wa, group, cfg["nome_do_grupo"])
+        if motivo:
+            raise SystemExit(f"Nada foi enviado: {motivo}.")
+        print(f"Grupo conferido: {cfg['nome_do_grupo']}")
+        if cmd == "conferir-grupo":
+            return
 
     if cmd == "testar":
         show(run_cycle(cfg, shopee, llm, None, db, datetime.now(), send=False))

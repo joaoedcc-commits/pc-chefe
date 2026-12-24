@@ -1,5 +1,6 @@
 {
     "modo": "teste",
+    "nome_do_grupo": "PC CHEFE",
     "janela_inicio": "09:00",
     "janela_fim": "23:00",
     "mensagens_por_hora": 10,
