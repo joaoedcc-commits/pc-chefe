@@ -131,6 +131,11 @@ def _unissex_aceito(palavras: set, nome: str) -> bool:
     return _bone_ny(palavras, nome)
 
 
+# Camiseta comprida no corpo (long line) fora do grupo (pedido do dono em
+# 25/12/2026). Manga longa e outra coisa e nao entra aqui.
+LONG_LINE = re.compile(r"\blong ?lines?\b|(?<!gola )\balongad[ao]s?\b|\b(barra|camiseta) (ar)?redonda(da)?\b|\bswag\b")
+
+
 # Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
 # 25/12/2026). As outras bermudas continuam.
 BERMUDA = {"bermuda", "bermudas", "bermudao", "short", "shorts"}
@@ -204,7 +209,7 @@ def no_perfil(p: dict) -> bool:
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
-    if _camisa_social(palavras, nome) or _bermuda_larga(palavras):
+    if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome):
         return False
     if palavras & PERFUMES and parece_imitacao(nome, p.get("price")):
         return False

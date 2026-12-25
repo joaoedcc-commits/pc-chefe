@@ -201,3 +201,20 @@ def test_bermuda_larga_fica_fora(nome):
 ])
 def test_outras_bermudas_continuam(nome):
     assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Kit 3 Camisetas Camisas Masculinas Long Line Blusas Estilosas Lisa", "Camiseta Masculina Longline Skull",
+    "Camiseta Alongada Biker Destroyed Masculina", "Camiseta Masculina Slim Barra Arredondada",
+    "Cardigan Masculino Swag Sobretudo",
+])
+def test_camiseta_long_line_fica_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Kit 3 Camisetas Masculinas Lisas Algodão", "Camiseta Oversized Masculina", "Camiseta Masculina Gola Redonda",
+    "Suéter Masculino Tricô Manga Longa", "Camiseta Masculina Gola Alongada Ribana",
+])
+def test_outras_camisetas_continuam(nome):
+    assert no_perfil({"productName": nome})
