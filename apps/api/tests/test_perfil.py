@@ -145,3 +145,24 @@ def test_camiseta_country_tem_vez_propria():
     p = {"productName": "kit3 Camiseta Masculina Rodeio Texas Estilo Country", "price": 77.31}
     assert no_perfil(p) and serve_ao_nicho(p, "masc_country") and not serve_ao_nicho(p, "masc_camisas")
     assert not serve_ao_nicho({"productName": "Bota Texana Masculina"}, "masc_country")
+
+
+@pytest.mark.parametrize("nome,nicho", [
+    ("Tênis masculino e feminino casual moderno elegante premium leve confortável macio promoção", "masc_sapatos"),
+    ("Tênis masculino e feminino casual premium em camurça leve confortável macio envio imediato", "masc_sapatos"),
+    ("Tênis Casual Masculino Camurça Premium Sola Reta", "masc_sapatos"),
+    ("Kit 2 Bonés New York NY Bordado | Feminino Masculino | Premium | Aba Curva", "masc_acessorios"),
+])
+def test_unissex_so_nos_estilos_que_o_dono_mandou(nome, nicho):
+    p = {"productName": nome}
+    assert no_perfil(p)
+    assert [n for n in rodizio.ATIVOS if serve_ao_nicho(p, n)] == [nicho]
+
+
+@pytest.mark.parametrize("nome", [
+    "Tenis Feminino kn Cadarço Grosso Camurça Feminino Masculino", "Tênis Casual Masculino e Feminino Confortável",
+    "Boné de Tela Trucker Aba Curva Masculino Feminino", "Tênis Feminino Camurça", "Boné NY Feminino",
+    "Tênis Infantil Masculino e Feminino Camurça", "Boné NY Rosa Masculino Feminino",
+])
+def test_outros_unissex_continuam_fora(nome):
+    assert not no_perfil({"productName": nome})

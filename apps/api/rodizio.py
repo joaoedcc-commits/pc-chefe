@@ -62,7 +62,13 @@ NICHOS = {
         "camiseta country masculina", "kit camiseta country masculina", "camiseta rodeio masculina",
         "camiseta texas masculina",
     ],
+    # Tenis casual de camurca, sola alta (exemplos que o dono mandou em 25/12/2026).
+    "masc_sapatos": [
+        "tênis casual premium camurça", "tênis masculino e feminino casual premium camurça",
+        "tênis camurça masculino", "tênis casual urbano camurça", "tênis masculino casual moderno elegante premium",
+    ],
     "masc_acessorios": [
+        "boné new york masculino", "kit boné ny aba curva",
         "relógio masculino", "carteira masculina", "cinto masculino", "boné masculino",
         "óculos de sol masculino", "smartwatch masculino", "bolsa transversal masculina",
     ],
@@ -87,7 +93,7 @@ NICHOS = {
 # Pedido do dono em 25/12/2026: joia 70% de prata e 30% de ouro, roupa so do
 # nicho de roupas masculinas estilosas; cowboy, perfume e os outros acessorios
 # (carteira, bone, oculos) continuam como estavam.
-BASE = {"masc_camisas": 10, "masc_country": 2, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
+BASE = {"masc_camisas": 9, "masc_sapatos": 1, "masc_country": 2, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
         "masc_cowboy": 3, "masc_acessorios": 2}
 # O resultado de vendas nao mexe nestes: a divisao e a que o dono pediu.
 FIXOS = {"masc_camisas", "masc_prata", "masc_ouro"}

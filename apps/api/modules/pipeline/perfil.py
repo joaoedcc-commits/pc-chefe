@@ -103,6 +103,23 @@ def _camisa_social(palavras: set, nome: str) -> bool:
     return "social" in palavras or (longa and not palavras & MALHA)
 
 
+# Unissex so nos dois estilos que o dono mandou (25/12/2026): tenis casual de
+# camurca e bone NY. No resto, "feminino" no titulo continua barrando.
+FEMININO_NO_TITULO = re.compile(r"\bfeminin[oa]s?\b")
+
+
+def _tenis_do_estilo(palavras: set) -> bool:
+    return "tenis" in palavras and ("camurca" in palavras or {"casual", "moderno", "elegante"} <= palavras)
+
+
+def _unissex_aceito(palavras: set, nome: str) -> bool:
+    if not palavras & MASCULINO or palavras & {"rosa", "pink", "strass"}:
+        return False
+    if _tenis_do_estilo(palavras):  # "tenis feminino ... masculino" e modelo de mulher
+        return not re.search(r"\btenis feminin", nome)
+    return bool(palavras & {"bone", "bones"}) and ("ny" in palavras or "new york" in nome)
+
+
 def _normalizar(nome) -> str:
     t = unicodedata.normalize("NFKD", str(nome or ""))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
@@ -131,6 +148,8 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
         return bool(palavras & ROUPAS) and not palavras & (ROUPA_FORA | COWBOY | PERFUMES)
     if nicho == "masc_perfumes":
         return bool(palavras & PERFUMES)
+    if nicho == "masc_sapatos":
+        return _tenis_do_estilo(palavras) and not palavras & COWBOY
     if nicho == "masc_country":
         return bool(palavras & COWBOY) and bool(palavras & (CAMISA | {"camiseta", "camisetas"}))
     if nicho == "masc_cowboy":
@@ -144,6 +163,8 @@ def no_perfil(p: dict) -> bool:
     nome = PERSONAGENS.sub(" ", _normalizar(p.get("productName")))
     if BODY_SPLASH.search(nome):
         return False
+    if _unissex_aceito(set(nome.split()), nome):
+        nome = FEMININO_NO_TITULO.sub(" ", nome)
     if GUARDA.search(nome) or "feminin" in nome:  # pega tambem "feminina3"
         return False
     for padrao, junto in JUNTAR:
