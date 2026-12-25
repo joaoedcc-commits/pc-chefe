@@ -1,0 +1,42 @@
+name: Ver produto
+
+# Manual: mostra titulo, preco e foto de produtos da Shopee. Nao envia nada no WhatsApp.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Numeros dos anuncios, separados por espaco"
+        default: ""
+      busca:
+        description: "Ou termos de busca, separados por |"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+      SHOPEE_ENDPOINT: https://open-api.affiliate.shopee.com.br/graphql
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/api/requirements.txt
+      - run: pip install -q -r apps/api/requirements.txt
+      - name: Mostrar
+        working-directory: apps/api
+        env:
+          IDS: ${{ inputs.ids }}
+          BUSCA: ${{ inputs.busca }}
+        run: |
+          args=($IDS)
+          IFS='|' read -ra termos <<< "$BUSCA"
+          for t in "${termos[@]}"; do args+=("busca:$t"); done
+          python ver_produto.py "${args[@]}"
