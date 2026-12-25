@@ -218,3 +218,19 @@ def test_camiseta_long_line_fica_fora(nome):
 ])
 def test_outras_camisetas_continuam(nome):
     assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Blusa Moletom Masculina Honda Esportiva Moto Grau Estilosa", "Blusa Moletom Masculina TRIUMP Esportiva",
+    "Moletom Canguru Masculino Streetwear Grau 244", "Moletom Canguru Masculino Estampado Luxo BMW",
+])
+def test_moletom_de_moto_fica_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Moletom Masculino Slim Gola Alta com Zíper Premium Casual Inverno", "Moletom Masculino Canguru com Capuz Liso",
+    "Sueter tricot masculino casaco blusa de frio gola redonda", "Bermuda Moletom Masculina Lisa",
+])
+def test_outros_moletons_continuam(nome):
+    assert no_perfil({"productName": nome})

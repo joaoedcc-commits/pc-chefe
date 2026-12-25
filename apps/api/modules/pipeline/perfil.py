@@ -136,6 +136,14 @@ def _unissex_aceito(palavras: set, nome: str) -> bool:
 LONG_LINE = re.compile(r"\blong ?lines?\b|(?<!gola )\balongad[ao]s?\b|\b(barra|camiseta) (ar)?redonda(da)?\b|\bswag\b")
 
 
+# Moletom com tema de moto e corrida (Honda, Monster, grau) fora do grupo
+# (pedido do dono em 25/12/2026). Os outros moletons continuam.
+MOLETOM = {"moletom", "moletons", "moleton", "blusa", "blusas", "casaco", "casacos", "canguru"}
+TEMA_MOTO = {"moto", "motos", "grau", "motoqueiro", "motociclista", "motogp", "motocross", "racing", "wheeling",
+             "osascorte", "244", "honda", "yamaha", "suzuki", "kawasaki", "ducati", "triumph", "triump", "bmw",
+             "monster", "f1"}
+
+
 # Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
 # 25/12/2026). As outras bermudas continuam.
 BERMUDA = {"bermuda", "bermudas", "bermudao", "short", "shorts"}
@@ -210,6 +218,8 @@ def no_perfil(p: dict) -> bool:
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
     if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome):
+        return False
+    if palavras & MOLETOM and palavras & TEMA_MOTO:
         return False
     if palavras & PERFUMES and parece_imitacao(nome, p.get("price")):
         return False
