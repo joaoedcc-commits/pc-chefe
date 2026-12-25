@@ -62,6 +62,12 @@ NICHOS = {
         "relógio masculino", "carteira masculina", "cinto masculino", "boné masculino",
         "óculos de sol masculino", "smartwatch masculino", "bolsa transversal masculina",
     ],
+    # Prata (pedido do dono em 25/12/2026).
+    "masc_prata": [
+        "corrente prata 925 masculina", "pulseira prata 925 masculina", "anel prata 925 masculino",
+        "kit corrente e pulseira prata masculina", "cordão prata masculino", "pingente prata masculino",
+        "corrente banhada a prata masculina",
+    ],
     "masc_joias": [
         "corrente masculina", "pulseira masculina", "kit corrente e pulseira masculina",
         "colar masculino", "anel masculino", "pulseira couro masculina", "brinco masculino",
@@ -69,9 +75,11 @@ NICHOS = {
 }
 
 # Rodadas de cada nicho por volta; quem nao esta aqui entra com 1.
-BASE = {"masc_perfumes": 4, "masc_camisetas": 3, "masc_cowboy": 3, "masc_calcas": 2, "masc_bermudas": 2, "masc_camisas": 2,
+BASE = {"masc_perfumes": 4, "masc_camisetas": 3, "masc_cowboy": 3, "masc_calcas": 2, "masc_bermudas": 2,
         # pedido do dono em 24/12/2026: acessorios saem mais vezes
-        "masc_acessorios": 2, "masc_joias": 2}
+        "masc_acessorios": 2, "masc_joias": 2,
+        # pedido do dono em 25/12/2026: mais prata e mais roupas estilosas
+        "masc_prata": 4, "masc_camisas": 5}
 
 ORDEM = list(NICHOS)
 PESO_ARQUIVO = "nichos_peso.json"
