@@ -161,7 +161,8 @@ def test_unissex_so_nos_estilos_que_o_dono_mandou(nome, nicho):
 
 @pytest.mark.parametrize("nome", [
     "Tenis Feminino kn Cadarço Grosso Camurça Feminino Masculino", "Tênis Casual Masculino e Feminino Confortável",
-    "Boné de Tela Trucker Aba Curva Masculino Feminino", "Tênis Feminino Camurça", "Boné NY Feminino",
+    "Boné de Tela Trucker Aba Curva Masculino Feminino", "Tênis Feminino Camurça",
+    "Tênis Masculino Camurça Feminino Básico Dia a Dia Leve Casual Premium", "Boné NY Feminino",
     "Tênis Infantil Masculino e Feminino Camurça", "Boné NY Rosa Masculino Feminino",
 ])
 def test_outros_unissex_continuam_fora(nome):

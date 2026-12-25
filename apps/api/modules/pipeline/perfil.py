@@ -124,8 +124,10 @@ def _bone_ny(palavras: set, nome: str) -> bool:
 def _unissex_aceito(palavras: set, nome: str) -> bool:
     if not palavras & MASCULINO or palavras & {"rosa", "pink", "strass"}:
         return False
-    if _tenis_do_estilo(palavras):  # "tenis feminino ... masculino" e modelo de mulher
-        return not re.search(r"\btenis feminin", nome)
+    if _tenis_do_estilo(palavras):
+        # so "masculino e feminino" juntos: "masculino camurca feminino" e
+        # "feminino ... masculino" trazem foto de mulher usando
+        return bool(re.search(r"\bmasculino (e )?feminino\b", nome)) and not re.search(r"\btenis feminin", nome)
     return _bone_ny(palavras, nome)
 
 
