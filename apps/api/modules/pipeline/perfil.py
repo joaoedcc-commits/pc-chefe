@@ -131,6 +131,8 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
         return bool(palavras & ROUPAS) and not palavras & (ROUPA_FORA | COWBOY | PERFUMES)
     if nicho == "masc_perfumes":
         return bool(palavras & PERFUMES)
+    if nicho == "masc_country":
+        return bool(palavras & COWBOY) and bool(palavras & (CAMISA | {"camiseta", "camisetas"}))
     if nicho == "masc_cowboy":
         return bool(palavras & COWBOY) and not palavras & PERFUMES
     if nicho == "masc_acessorios":

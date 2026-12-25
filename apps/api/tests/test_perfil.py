@@ -115,7 +115,6 @@ def test_esporte_fino_e_outros_continuam(nome):
     ("Relógio Masculino Quartz", "masc_acessorios"), ("Carteira Masculina Couro", "masc_acessorios"),
     ("Boné Masculino Aba Curva", "masc_acessorios"), ("Óculos de Sol Masculino", "masc_acessorios"),
     ("Bota Texana Masculina", "masc_cowboy"), ("Cinto Country com Fivela Prata", "masc_cowboy"),
-    ("Camisa Country Masculina", "masc_cowboy"),
     ("Conjunto Masculino Canelado", "masc_camisas"), ("Perfume Masculino 100ml", "masc_perfumes"),
 ])
 def test_cada_oferta_serve_so_ao_seu_nicho(nome, nicho):
@@ -140,3 +139,9 @@ def test_prata_e_ouro_ficam_em_70_30_mesmo_com_multiplicador(tmp_path, monkeypat
     assert set(pesos) == set(rodizio.ATIVOS)
     seq = rodizio._sequencia(pesos)
     assert all(a != b for a, b in zip(seq, seq[1:]))
+
+
+def test_camiseta_country_tem_vez_propria():
+    p = {"productName": "kit3 Camiseta Masculina Rodeio Texas Estilo Country", "price": 77.31}
+    assert no_perfil(p) and serve_ao_nicho(p, "masc_country") and not serve_ao_nicho(p, "masc_camisas")
+    assert not serve_ao_nicho({"productName": "Bota Texana Masculina"}, "masc_country")
