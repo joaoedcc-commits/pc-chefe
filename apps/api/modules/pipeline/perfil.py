@@ -108,7 +108,12 @@ def _camisa_social(palavras: set, nome: str) -> bool:
 FEMININO_NO_TITULO = re.compile(r"\bfeminin[oa]s?\b")
 
 
+TENIS_FORA = {"bota", "botina", "mocassim", "adventure", "trilha", "tesla", "slip"}
+
+
 def _tenis_do_estilo(palavras: set) -> bool:
+    if palavras & TENIS_FORA:
+        return False
     return "tenis" in palavras and ("camurca" in palavras or {"casual", "moderno", "elegante"} <= palavras)
 
 

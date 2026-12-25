@@ -174,3 +174,11 @@ def test_so_o_tenis_do_estilo_aceita_50_vendas():
     minimos = {n: _filters(cfg, n).min_sales for n in rodizio.ATIVOS}
     assert minimos.pop("masc_sapatos") == 50
     assert set(minimos.values()) == {100}
+
+
+@pytest.mark.parametrize("nome", [
+    "Tenis Bota Adventure Nobuck Camurça Masculino", "Tênis Mocassim Masculino Camurça Sola Alta",
+    "Tênis Tesla Coil Masculino Camurça Bordado",
+])
+def test_outro_modelo_de_camurca_nao_entra_no_tenis(nome):
+    assert not serve_ao_nicho({"productName": nome}, "masc_sapatos")
