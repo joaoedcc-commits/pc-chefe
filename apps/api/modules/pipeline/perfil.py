@@ -131,6 +131,24 @@ def _unissex_aceito(palavras: set, nome: str) -> bool:
     return _bone_ny(palavras, nome)
 
 
+# Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
+# 25/12/2026). As outras bermudas continuam.
+BERMUDA = {"bermuda", "bermudas", "bermudao", "short", "shorts"}
+JORTS = {"jort", "jorts", "jortz"}
+BAGGY = {"baggy", "balao", "y2k"}
+LARGA = {"oversize", "oversized", "larga", "largo", "folgada", "folgado", "bermudao"}
+PARTE_DE_CIMA = {"camiseta", "camisetas", "camisa", "camisas", "conjunto", "conjuntos", "regata"}
+
+
+def _bermuda_larga(palavras: set) -> bool:
+    if palavras & JORTS:
+        return True
+    if not palavras & BERMUDA:
+        return False
+    # num conjunto, "oversized" costuma ser a camiseta
+    return bool(palavras & BAGGY) or bool(palavras & LARGA) and not palavras & PARTE_DE_CIMA
+
+
 def _normalizar(nome) -> str:
     t = unicodedata.normalize("NFKD", str(nome or ""))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
@@ -186,7 +204,7 @@ def no_perfil(p: dict) -> bool:
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
-    if _camisa_social(palavras, nome):
+    if _camisa_social(palavras, nome) or _bermuda_larga(palavras):
         return False
     if palavras & PERFUMES and parece_imitacao(nome, p.get("price")):
         return False

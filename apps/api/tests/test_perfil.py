@@ -183,3 +183,21 @@ def test_so_o_tenis_do_estilo_aceita_50_vendas():
 ])
 def test_outro_modelo_de_camurca_nao_entra_no_tenis(nome):
     assert not serve_ao_nicho({"productName": nome}, "masc_sapatos")
+
+
+@pytest.mark.parametrize("nome", [
+    "Bermuda Jortz Baggy Balão Streetwear Oversized Arte Japones Baggy Drip Estilosa Diferenciada Y2K Larga Shorts Masculina",
+    "Bermuda Masculina Jeans Grafite Larga Streetwear Oversized", "Jorts dazzling larga festival masculino",
+    "Bermuda Bermudão Masculina Folgado Lisa", "Bermuda Sarja baggy Masculina Shorts",
+])
+def test_bermuda_larga_fica_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Bermuda Masculina Sarja Premium Casual", "Kit 2 Bermudas Shorts Masculino Tactel Mauricinho Praia",
+    "KIT 2 Bermuda Cargo Masculina Plus size P ao G3 com 5 Bolsos", "bermuda masculinas jeans estilo jogador estilosa",
+    "Conjunto Masculino Camiseta Oversized e Bermuda", "Calça Jeans Baggy Masculina",
+])
+def test_outras_bermudas_continuam(nome):
+    assert no_perfil({"productName": nome})
