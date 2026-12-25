@@ -144,6 +144,24 @@ TEMA_MOTO = {"moto", "motos", "grau", "motoqueiro", "motociclista", "motogp", "m
              "monster", "f1"}
 
 
+# Camiseta de rua com desenho grande (anjo, caveira, dragao, urso, anime) fora do
+# grupo (pedido do dono em 25/12/2026). Estampa pequena, de frase ou cidade, e a
+# country continuam.
+COM_DESENHO = {"camiseta", "camisetas", "camisa", "camisas", "blusa", "blusas", "moletom", "regata"}
+DESENHO = {"anjo", "anjos", "angel", "angels", "arcanjo", "blessed", "caveira", "caveiras", "skull", "dragao",
+           "dragon", "urso", "ursos", "bear", "anime", "goku", "naruto", "gotica", "gotico", "thug", "graffiti"}
+ESTAMPA_DISCRETA = {"ny", "york", "paris", "boston", "california", "milano", "minimalista"}
+
+
+def _estampa_de_rua(palavras: set) -> bool:
+    if not palavras & COM_DESENHO or palavras & COWBOY:
+        return False
+    if palavras & DESENHO:
+        return True
+    return "streetwear" in palavras and any(p.startswith("estampa") for p in palavras) \
+        and not palavras & ESTAMPA_DISCRETA
+
+
 # Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
 # 25/12/2026). As outras bermudas continuam.
 BERMUDA = {"bermuda", "bermudas", "bermudao", "short", "shorts"}
@@ -217,7 +235,8 @@ def no_perfil(p: dict) -> bool:
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
-    if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome):
+    if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome) \
+            or _estampa_de_rua(palavras):
         return False
     if palavras & MOLETOM and palavras & TEMA_MOTO:
         return False

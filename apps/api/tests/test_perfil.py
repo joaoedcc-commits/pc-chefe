@@ -234,3 +234,21 @@ def test_moletom_de_moto_fica_fora(nome):
 ])
 def test_outros_moletons_continuam(nome):
     assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Camiseta Estampada Anjos Estilosa Streetwear Malha Diferenciada Top Algodão Moda Masculina",
+    "Camiseta Masculina Estampada Anjo Blessed - Algodão Premium", "Camiseta São Miguel Arcanjo Masculina",
+    "Kit 3 Camisetas Masculinas Estampada Streetwear Algodão", "Camiseta Urso Luxo Estiloso Masculino Unissex",
+])
+def test_camiseta_de_rua_com_desenho_grande_fica_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Kit 3 Camisas Paris Masculinas 100% Algodão Camiseta Estampada", "Camiseta Masculina Estampada 100%algodão Casual",
+    "Kit 3 Camisetas Masculinas Básica Estampada NY Algodão Casual Streetwear Premium",
+    "Camisa Polo Country Masculino Caveira Chile em Piquet", "kit3 Camiseta Masculina Rodeio Texas Estilo Country",
+])
+def test_outras_estampadas_continuam(nome):
+    assert no_perfil({"productName": nome})
