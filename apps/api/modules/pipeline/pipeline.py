@@ -6,7 +6,7 @@ from pathlib import Path
 
 from modules.copywriter.writer import write_message
 from modules.db.store import normalizar_nome
-from modules.pipeline.perfil import no_perfil
+from modules.pipeline.perfil import no_perfil, serve_ao_nicho
 from modules.scoring.scorer import Filters, rank
 from modules.shopee import cache
 from modules.whatsapp.imagem import baixar
@@ -164,7 +164,7 @@ def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None) -> di
     cap = float(cfg.get("desconto_maximo", 60))
     cands = [p for p in cands if float(p.get("priceDiscountRate") or 0) <= cap]  # descontos muito altos costumam ser suspeitos
     antes = len(cands)
-    cands = [p for p in cands if not _fora_do_perfil(p)]
+    cands = [p for p in cands if not _fora_do_perfil(p) and serve_ao_nicho(p, nicho)]
     if antes != len(cands):
         log.info("Descartados %d candidatos fora do perfil (so moda e perfume masculinos)", antes - len(cands))
     if antes and not cands:

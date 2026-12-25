@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import rodizio  # noqa: E402
 from modules import settings  # noqa: E402
-from modules.pipeline.perfil import no_perfil  # noqa: E402
+from modules.pipeline.perfil import no_perfil, serve_ao_nicho  # noqa: E402
 
 PASSA = [
     "Kit 5 Camisetas Masculinas Básicas Algodão", "Calça Jeans Masculina Slim com Elastano",
@@ -60,7 +60,7 @@ def test_rodizio_passa_por_todos_os_nichos_sem_mexer_no_settings(tmp_path, monke
         nicho = (tmp_path / "data" / "last_keyword.txt").read_text(encoding="utf-8")
         assert settings.load_settings()["palavras_de_busca"] == rodizio.NICHOS[nicho]
         vistos.append(nicho)
-    assert set(vistos) == set(rodizio.ORDEM)
+    assert set(vistos) == set(rodizio.ATIVOS)
     assert all(a != b for a, b in zip(vistos, vistos[1:]))
     assert (tmp_path / "settings.json").read_text(encoding="utf-8") == original
 
@@ -107,3 +107,33 @@ def test_camisa_social_de_botao_fica_fora(nome):
 ])
 def test_esporte_fino_e_outros_continuam(nome):
     assert no_perfil({"productName": nome, "price": 60})
+
+
+@pytest.mark.parametrize("nome,nicho", [
+    ("Corrente Masculina Prata 925", "masc_prata"), ("Corrente Masculina Ouro/Prata", "masc_prata"),
+    ("Corrente Masculina Banhada a Ouro 18k", "masc_ouro"), ("Anel Masculino Dourado", "masc_ouro"),
+    ("Conjunto Masculino Canelado", "masc_camisas"), ("Perfume Masculino 100ml", "masc_perfumes"),
+])
+def test_cada_oferta_serve_so_ao_seu_nicho(nome, nicho):
+    assert [n for n in rodizio.ATIVOS if serve_ao_nicho({"productName": nome}, n)] == [nicho]
+
+
+@pytest.mark.parametrize("nome", [
+    "Relógio Masculino Quartz", "Carteira Masculina Couro", "Bota Texana Masculina", "Boné Country Aba Curva",
+    "Cinto Country com Fivela Prata", "Kit Cueca Boxer Masculina", "Meia Masculina Cano Alto",
+    "Camisa Country Masculina", "Tênis Masculino Casual",
+])
+def test_o_que_saiu_do_rodizio_nao_serve_a_nenhum_nicho(nome):
+    assert not any(serve_ao_nicho({"productName": nome}, n) for n in rodizio.ATIVOS)
+
+
+def test_prata_e_ouro_ficam_em_70_30_mesmo_com_multiplicador(tmp_path, monkeypatch):
+    monkeypatch.setattr(rodizio, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / rodizio.PESO_ARQUIVO).write_text(
+        json.dumps({"masc_ouro": 5, "masc_camisas": 5, "masc_cowboy": 5}), encoding="utf-8")
+    pesos = rodizio._pesos()
+    assert pesos["masc_prata"] / (pesos["masc_prata"] + pesos["masc_ouro"]) == 0.7
+    assert set(pesos) == set(rodizio.ATIVOS)
+    seq = rodizio._sequencia(pesos)
+    assert all(a != b for a, b in zip(seq, seq[1:]))

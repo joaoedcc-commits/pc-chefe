@@ -20,14 +20,13 @@ NICHOS = {
         "camiseta masculina", "kit camiseta masculina", "camiseta oversized masculina",
         "camiseta dry fit masculina", "regata masculina", "camiseta algodão masculina",
     ],
-    # Esporte fino (pedido do dono em 25/12/2026): polo italiana texturizada,
-    # trico e canelado, no lugar da camisa social de botao.
+    # Roupas masculinas estilosas: a unica fila de roupa (pedido do dono em
+    # 25/12/2026). Polo italiana, trico e canelado, sem camisa social de botao.
     "masc_camisas": [
-        "polo italiana masculina", "camisa polo tricô masculina", "polo texturizada masculina",
-        "camisa esporte fino masculina", "camiseta tricô masculina", "camisa gola padre masculina",
+        "roupas masculinas estilosas", "camisa masculina estilosa", "conjunto masculino estiloso",
+        "calça masculina estilosa", "bermuda masculina estilosa", "polo italiana masculina",
+        "camisa polo tricô masculina", "camisa esporte fino masculina", "camiseta tricô masculina",
         "conjunto canelado masculino",
-        # termo que o dono usa na busca da Shopee, e a versao so de camisas
-        "roupas masculinas estilosas", "camisa masculina estilosa",
     ],
     "masc_calcas": [
         "calça jeans masculina", "calça masculina", "calça cargo masculina",
@@ -68,36 +67,42 @@ NICHOS = {
         "kit corrente e pulseira prata masculina", "cordão prata masculino", "pingente prata masculino",
         "corrente banhada a prata masculina",
     ],
+    "masc_ouro": [
+        "corrente banhada a ouro masculina", "pulseira banhada a ouro masculina", "corrente dourada masculina",
+        "anel dourado masculino", "cordão ouro 18k masculino", "kit corrente e pulseira dourada masculina",
+    ],
     "masc_joias": [
         "corrente masculina", "pulseira masculina", "kit corrente e pulseira masculina",
         "colar masculino", "anel masculino", "pulseira couro masculina", "brinco masculino",
     ],
 }
 
-# Rodadas de cada nicho por volta; quem nao esta aqui entra com 1.
-BASE = {"masc_perfumes": 4, "masc_camisetas": 3, "masc_cowboy": 3, "masc_calcas": 2, "masc_bermudas": 2,
-        # pedido do dono em 24/12/2026: acessorios saem mais vezes
-        "masc_acessorios": 2, "masc_joias": 2,
-        # pedido do dono em 25/12/2026: mais prata e mais roupas estilosas
-        "masc_prata": 4, "masc_camisas": 5}
+# Rodadas de cada nicho por volta. Quem nao esta aqui fica pausado: continua em
+# NICHOS so para o relatorio de vendas reconhecer os links ja enviados.
+# Pedido do dono em 25/12/2026: acessorio so de prata (70%) e de ouro (30%), e
+# roupa so do nicho de roupas masculinas estilosas.
+BASE = {"masc_camisas": 13, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4}
+# O resultado de vendas nao mexe nestes: a divisao e a que o dono pediu.
+FIXOS = {"masc_camisas", "masc_prata", "masc_ouro"}
 
 ORDEM = list(NICHOS)
+ATIVOS = [n for n in ORDEM if BASE.get(n)]
 PESO_ARQUIVO = "nichos_peso.json"
 
 
 def _pesos() -> dict:
-    """Rodadas = BASE x multiplicador medido pelo checar_visitas.py (so aumenta, maximo 8)."""
+    """Rodadas = BASE x multiplicador medido pelo checar_visitas.py (so aumenta, no maximo 1,5x)."""
     try:
         extra = json.loads((ROOT / "data" / PESO_ARQUIVO).read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         extra = {}
     pesos = {}
-    for nicho in ORDEM:
+    for nicho in ATIVOS:
         try:
-            mult = float(extra.get(nicho, 1))
+            mult = 1.0 if nicho in FIXOS else float(extra.get(nicho, 1))
         except (TypeError, ValueError):
             mult = 1.0
-        pesos[nicho] = min(8, round(BASE.get(nicho, 1) * max(1.0, mult)))
+        pesos[nicho] = round(BASE[nicho] * min(1.5, max(1.0, mult)))
     return pesos
 
 

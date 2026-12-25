@@ -109,6 +109,28 @@ def _normalizar(nome) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", t))
 
 
+# Acessorio so de prata ou de ouro, e roupa sem cueca, meia, pijama nem country
+# (pedido do dono em 25/12/2026). Prata e ouro no mesmo titulo conta como prata.
+PRATA = {"prata", "prateado", "prateada", "prata925", "925", "silver"}
+OURO = {"ouro", "dourado", "dourada", "dourados", "douradas", "18k", "gold"}
+ROUPA_FORA = {"cueca", "cuecas", "meia", "meias", "pijama", "pijamas", "roupao"}
+
+
+def serve_ao_nicho(p: dict, nicho: str) -> bool:
+    """O titulo combina com o nicho da vez? Nicho sem regra propria aceita tudo."""
+    palavras = set(_normalizar(p.get("productName")).split())
+    if nicho in ("masc_prata", "masc_ouro"):
+        if not palavras & ACESSORIOS or palavras & (ROUPAS | CALCADOS | PERFUMES | COWBOY):
+            return False
+        prata = bool(palavras & PRATA)
+        return prata if nicho == "masc_prata" else bool(palavras & OURO) and not prata
+    if nicho == "masc_camisas":
+        return bool(palavras & ROUPAS) and not palavras & (ROUPA_FORA | COWBOY | PERFUMES)
+    if nicho == "masc_perfumes":
+        return bool(palavras & PERFUMES)
+    return True
+
+
 def no_perfil(p: dict) -> bool:
     nome = PERSONAGENS.sub(" ", _normalizar(p.get("productName")))
     if BODY_SPLASH.search(nome):
