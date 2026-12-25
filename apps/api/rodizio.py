@@ -26,6 +26,8 @@ NICHOS = {
         "polo italiana masculina", "camisa polo tricô masculina", "polo texturizada masculina",
         "camisa esporte fino masculina", "camiseta tricô masculina", "camisa gola padre masculina",
         "conjunto canelado masculino",
+        # termo que o dono usa na busca da Shopee, e a versao so de camisas
+        "roupas masculinas estilosas", "camisa masculina estilosa",
     ],
     "masc_calcas": [
         "calça jeans masculina", "calça masculina", "calça cargo masculina",
