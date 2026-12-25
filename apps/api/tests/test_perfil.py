@@ -151,7 +151,7 @@ def test_camiseta_country_tem_vez_propria():
     ("Tênis masculino e feminino casual moderno elegante premium leve confortável macio promoção", "masc_sapatos"),
     ("Tênis masculino e feminino casual premium em camurça leve confortável macio envio imediato", "masc_sapatos"),
     ("Tênis Casual Masculino Camurça Premium Sola Reta", "masc_sapatos"),
-    ("Kit 2 Bonés New York NY Bordado | Feminino Masculino | Premium | Aba Curva", "masc_acessorios"),
+    ("Kit 2 Bonés New York NY Bordado | Feminino Masculino | Premium | Aba Curva", "masc_bones"),
 ])
 def test_unissex_so_nos_estilos_que_o_dono_mandou(nome, nicho):
     p = {"productName": nome}

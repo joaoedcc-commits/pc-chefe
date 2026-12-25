@@ -112,12 +112,16 @@ def _tenis_do_estilo(palavras: set) -> bool:
     return "tenis" in palavras and ("camurca" in palavras or {"casual", "moderno", "elegante"} <= palavras)
 
 
+def _bone_ny(palavras: set, nome: str) -> bool:
+    return bool(palavras & {"bone", "bones"}) and ("ny" in palavras or "new york" in nome)
+
+
 def _unissex_aceito(palavras: set, nome: str) -> bool:
     if not palavras & MASCULINO or palavras & {"rosa", "pink", "strass"}:
         return False
     if _tenis_do_estilo(palavras):  # "tenis feminino ... masculino" e modelo de mulher
         return not re.search(r"\btenis feminin", nome)
-    return bool(palavras & {"bone", "bones"}) and ("ny" in palavras or "new york" in nome)
+    return _bone_ny(palavras, nome)
 
 
 def _normalizar(nome) -> str:
@@ -138,7 +142,10 @@ ROUPA_FORA = {"cueca", "cuecas", "meia", "meias", "pijama", "pijamas", "roupao"}
 
 def serve_ao_nicho(p: dict, nicho: str) -> bool:
     """O titulo combina com o nicho da vez? Nicho sem regra propria aceita tudo."""
-    palavras = set(_normalizar(p.get("productName")).split())
+    nome = _normalizar(p.get("productName"))
+    palavras = set(nome.split())
+    if nicho == "masc_bones":
+        return _bone_ny(palavras, nome) and not palavras & (ROUPAS | COWBOY)
     if nicho in ("masc_prata", "masc_ouro"):
         if not palavras & ACESSORIOS or palavras & (ROUPAS | CALCADOS | PERFUMES | COWBOY):
             return False
@@ -155,7 +162,7 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
     if nicho == "masc_cowboy":
         return bool(palavras & COWBOY) and not palavras & PERFUMES
     if nicho == "masc_acessorios":
-        return bool(palavras & ACESSORIOS) and not palavras & (JOIAS | ROUPAS | CALCADOS | PERFUMES | COWBOY)
+        return bool(palavras & ACESSORIOS) and not _bone_ny(palavras, nome) and not palavras & (JOIAS | ROUPAS | CALCADOS | PERFUMES | COWBOY)
     return True
 
 
