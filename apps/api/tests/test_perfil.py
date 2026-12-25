@@ -82,3 +82,28 @@ def test_barra_perfume_com_preco_de_imitacao(nome, preco):
 ])
 def test_perfume_legitimo_e_roupa_continuam(nome, preco):
     assert no_perfil({"productName": nome, "price": preco})
+
+
+@pytest.mark.parametrize("nome", [
+    "Camisa Social Masculina Manga Longa Não Amassa Slim Estilosa BROSSARD Blusa Respirável Impermeável",
+    "BROSSARD Camisa Social Masculina Manga Curta Slim Fit Blusa Não amassa Algodão Trabalho",
+    "Camisa Branca Masculina Slim Fit Manga Longa Premium Elegante Esporte Fino Blusa Casual de Botão",
+    "Camisa Masculina Social Manga Longa Premium Slim Fit Casual com Botão Esporte Fino",
+    "Blusa Social Lisa Masculina Algodão Camisa De Trabalho", "Kit 3 Camisa Masculinas Social Casual Slim Manga Longa",
+    "Kit Calça E Camisa Masculina Social Slim Para Congresso E Trabalho",
+])
+def test_camisa_social_de_botao_fica_fora(nome):
+    assert not no_perfil({"productName": nome, "price": 60})
+
+
+@pytest.mark.parametrize("nome", [
+    "Kit 3 Polo Italiana texturizada sem botão, manga slim Camisa Polo Masculino Luxo",
+    "No.33 Conjunto Masculino Verão Camisa Manga Curta + Bermuda Canelada Casual Premium",
+    "Camiseta Masculina Tricô Modal Social Esporte Fino Poliamida",
+    "Camisa Masculina Gola Polo com Zíper Tricô Premium Manga Curta Elegante Moderna Social Esporte Fino",
+    "Camisa Manga Curta Gola Padre Masculina Festa Trabalho camiseta botão balada role social esporte fino",
+    "Camisa Xadrez Manga Longa Masculina Social Country Bordada", "Calça Social Masculina Slim",
+    "Sapato Social Masculino", "Camisa Térmica Segunda Pele Manga Longa Masculina",
+])
+def test_esporte_fino_e_outros_continuam(nome):
+    assert no_perfil({"productName": nome, "price": 60})

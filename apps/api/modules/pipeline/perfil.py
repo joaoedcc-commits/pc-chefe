@@ -80,6 +80,29 @@ JUNTAR = ((re.compile(r"\bcorta ?vento\b"), "cortavento"), (re.compile(r"\bsegun
 BODY_SPLASH = re.compile(r"e?spl[ae](sh|ch|s|x)\b|\bbod[yi] ?(spash|mist)")
 
 
+# Camisa social de botao fora do grupo (pedido do dono em 25/12/2026). Ficam a
+# polo, o trico, o canelado, a gola padre, os conjuntos de verao e a country.
+CAMISA = {"camisa", "camisas", "blusa", "blusas"}
+ESPORTE_FINO = {"polo", "polos", "trico", "tricot", "canelada", "canelado", "caneladas", "padre", "camiseta",
+                "camisetas", "conjunto", "conjuntos"}
+MALHA = {"segundapele", "uv", "termica", "termico", "dry", "fit", "moletom", "frio", "flanela"}
+
+
+def _camisa_social(palavras: set, nome: str) -> bool:
+    if not palavras & CAMISA or palavras & COWBOY:
+        return False
+    if "camisa social" in nome or "camisas social" in nome or "camisas sociais" in nome:
+        return True
+    longa = "manga longa" in nome or "manga comprida" in nome
+    if longa and palavras & {"social", "botao", "botoes", "slim"} and not palavras & {"polo", "polos", "trico", "tricot"}:
+        return True
+    if longa and "social" in palavras and palavras & {"calca", "calcas"}:
+        return True  # kit de calca e camisa sociais, mesmo chamado de "polo"
+    if palavras & ESPORTE_FINO:
+        return False
+    return "social" in palavras or (longa and not palavras & MALHA)
+
+
 def _normalizar(nome) -> str:
     t = unicodedata.normalize("NFKD", str(nome or ""))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
@@ -96,6 +119,8 @@ def no_perfil(p: dict) -> bool:
         nome = padrao.sub(junto, nome)
     palavras = set(nome.split())
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
+        return False
+    if _camisa_social(palavras, nome):
         return False
     if palavras & PERFUMES and parece_imitacao(nome, p.get("price")):
         return False

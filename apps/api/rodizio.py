@@ -20,9 +20,12 @@ NICHOS = {
         "camiseta masculina", "kit camiseta masculina", "camiseta oversized masculina",
         "camiseta dry fit masculina", "regata masculina", "camiseta algodão masculina",
     ],
+    # Esporte fino (pedido do dono em 25/12/2026): polo italiana texturizada,
+    # trico e canelado, no lugar da camisa social de botao.
     "masc_camisas": [
-        "camisa polo masculina", "camisa social masculina", "camisa linho masculina",
-        "camisa manga longa masculina", "camisa jeans masculina",
+        "polo italiana masculina", "camisa polo tricô masculina", "polo texturizada masculina",
+        "camisa esporte fino masculina", "camiseta tricô masculina", "camisa gola padre masculina",
+        "conjunto canelado masculino",
     ],
     "masc_calcas": [
         "calça jeans masculina", "calça masculina", "calça cargo masculina",
@@ -37,7 +40,7 @@ NICHOS = {
         "corta vento masculino", "suéter masculino",
     ],
     "masc_conjuntos": [
-        "conjunto masculino", "conjunto moletom masculino", "conjunto bermuda e camiseta masculino",
+        "conjunto masculino", "conjunto camisa e bermuda masculino", "conjunto moletom masculino", "conjunto bermuda e camiseta masculino",
         "agasalho masculino", "pijama masculino",
     ],
     "masc_intima": [
