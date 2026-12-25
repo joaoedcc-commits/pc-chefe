@@ -109,8 +109,11 @@ def _normalizar(nome) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", t))
 
 
-# Acessorio so de prata ou de ouro, e roupa sem cueca, meia, pijama nem country
-# (pedido do dono em 25/12/2026). Prata e ouro no mesmo titulo conta como prata.
+# Cada nicho so manda o que e dele (pedido do dono em 25/12/2026): joia so de
+# prata ou de ouro, e roupa sem cueca, meia nem pijama. Prata e ouro no mesmo
+# titulo conta como prata.
+JOIAS = {"corrente", "correntes", "colar", "pulseira", "pulseiras", "anel", "aneis", "pingente", "bracelete",
+         "braceletes", "escapulario", "brinco", "brincos", "alianca", "aliancas"}
 PRATA = {"prata", "prateado", "prateada", "prata925", "925", "silver"}
 OURO = {"ouro", "dourado", "dourada", "dourados", "douradas", "18k", "gold"}
 ROUPA_FORA = {"cueca", "cuecas", "meia", "meias", "pijama", "pijamas", "roupao"}
@@ -128,6 +131,10 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
         return bool(palavras & ROUPAS) and not palavras & (ROUPA_FORA | COWBOY | PERFUMES)
     if nicho == "masc_perfumes":
         return bool(palavras & PERFUMES)
+    if nicho == "masc_cowboy":
+        return bool(palavras & COWBOY) and not palavras & PERFUMES
+    if nicho == "masc_acessorios":
+        return bool(palavras & ACESSORIOS) and not palavras & (JOIAS | ROUPAS | CALCADOS | PERFUMES | COWBOY)
     return True
 
 

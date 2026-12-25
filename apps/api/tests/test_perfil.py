@@ -112,6 +112,10 @@ def test_esporte_fino_e_outros_continuam(nome):
 @pytest.mark.parametrize("nome,nicho", [
     ("Corrente Masculina Prata 925", "masc_prata"), ("Corrente Masculina Ouro/Prata", "masc_prata"),
     ("Corrente Masculina Banhada a Ouro 18k", "masc_ouro"), ("Anel Masculino Dourado", "masc_ouro"),
+    ("Relógio Masculino Quartz", "masc_acessorios"), ("Carteira Masculina Couro", "masc_acessorios"),
+    ("Boné Masculino Aba Curva", "masc_acessorios"), ("Óculos de Sol Masculino", "masc_acessorios"),
+    ("Bota Texana Masculina", "masc_cowboy"), ("Cinto Country com Fivela Prata", "masc_cowboy"),
+    ("Camisa Country Masculina", "masc_cowboy"),
     ("Conjunto Masculino Canelado", "masc_camisas"), ("Perfume Masculino 100ml", "masc_perfumes"),
 ])
 def test_cada_oferta_serve_so_ao_seu_nicho(nome, nicho):
@@ -119,9 +123,8 @@ def test_cada_oferta_serve_so_ao_seu_nicho(nome, nicho):
 
 
 @pytest.mark.parametrize("nome", [
-    "Relógio Masculino Quartz", "Carteira Masculina Couro", "Bota Texana Masculina", "Boné Country Aba Curva",
-    "Cinto Country com Fivela Prata", "Kit Cueca Boxer Masculina", "Meia Masculina Cano Alto",
-    "Camisa Country Masculina", "Tênis Masculino Casual",
+    "Kit Cueca Boxer Masculina", "Meia Masculina Cano Alto", "Pijama Masculino Longo", "Tênis Masculino Casual",
+    "Pulseira Masculina Couro",
 ])
 def test_o_que_saiu_do_rodizio_nao_serve_a_nenhum_nicho(nome):
     assert not any(serve_ao_nicho({"productName": nome}, n) for n in rodizio.ATIVOS)
@@ -131,7 +134,7 @@ def test_prata_e_ouro_ficam_em_70_30_mesmo_com_multiplicador(tmp_path, monkeypat
     monkeypatch.setattr(rodizio, "ROOT", tmp_path)
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / rodizio.PESO_ARQUIVO).write_text(
-        json.dumps({"masc_ouro": 5, "masc_camisas": 5, "masc_cowboy": 5}), encoding="utf-8")
+        json.dumps({"masc_ouro": 5, "masc_camisas": 5, "masc_intima": 5}), encoding="utf-8")
     pesos = rodizio._pesos()
     assert pesos["masc_prata"] / (pesos["masc_prata"] + pesos["masc_ouro"]) == 0.7
     assert set(pesos) == set(rodizio.ATIVOS)

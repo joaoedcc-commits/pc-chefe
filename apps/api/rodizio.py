@@ -79,9 +79,11 @@ NICHOS = {
 
 # Rodadas de cada nicho por volta. Quem nao esta aqui fica pausado: continua em
 # NICHOS so para o relatorio de vendas reconhecer os links ja enviados.
-# Pedido do dono em 25/12/2026: acessorio so de prata (70%) e de ouro (30%), e
-# roupa so do nicho de roupas masculinas estilosas.
-BASE = {"masc_camisas": 13, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4}
+# Pedido do dono em 25/12/2026: joia 70% de prata e 30% de ouro, roupa so do
+# nicho de roupas masculinas estilosas; cowboy, perfume e os outros acessorios
+# (carteira, bone, oculos) continuam como estavam.
+BASE = {"masc_camisas": 12, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
+        "masc_cowboy": 3, "masc_acessorios": 2}
 # O resultado de vendas nao mexe nestes: a divisao e a que o dono pediu.
 FIXOS = {"masc_camisas", "masc_prata", "masc_ouro"}
 
