@@ -19,9 +19,14 @@ def _fora_do_perfil(p: dict) -> bool:
     return not no_perfil(p)
 
 
-def _filters(cfg) -> Filters:
+# Minimo de vendas menor so onde o dono autorizou: tenis de camurca, que tem
+# pouca oferta com 100 vendas (25/12/2026).
+VENDAS_POR_NICHO = {"masc_sapatos": 50}
+
+
+def _filters(cfg, nicho="") -> Filters:
     return Filters(min_commission_rate=cfg["comissao_minima"], min_rating=cfg["nota_minima"],
-                   min_sales=cfg["vendas_minimas"], min_price=cfg["preco_minimo"],
+                   min_sales=VENDAS_POR_NICHO.get(nicho, cfg["vendas_minimas"]), min_price=cfg["preco_minimo"],
                    max_price=cfg["preco_maximo"])
 
 
@@ -171,7 +176,7 @@ def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None) -> di
         # falha silenciosa: sem alarme, um nicho inteiramente filtrado pareceria
         # "sem produto" comum na revisao diaria (ordem 10).
         _alerta(f"todos os candidatos descartados fora do perfil ({nicho})")
-    ranked = rank(cands, _filters(cfg), cfg.get("pesos"), top=8)
+    ranked = rank(cands, _filters(cfg, nicho), cfg.get("pesos"), top=8)
     log.info("%d produtos aprovados nos filtros", len(ranked))
 
     erro_foto = None

@@ -49,7 +49,7 @@ def main():
             continue
         cands = [p for p in cands if float(p.get("priceDiscountRate") or 0) <= cap]
         cands = [p for p in cands if not _fora_do_perfil(p) and serve_ao_nicho(p, nome)]
-        aprovados = rank(cands, _filters(cfg), cfg.get("pesos"), top=40 if so else 8)
+        aprovados = rank(cands, _filters(cfg, nome), cfg.get("pesos"), top=40 if so else 8)
         if not aprovados:
             vazios.append(nome)
         linhas.append(f"{nome}: candidatos={len(cands)} aprovados={len(aprovados)} | busca: {', '.join(rodizio.NICHOS[nome][:3])}")
@@ -63,7 +63,7 @@ def main():
             )
         if so:  # por que o resto do nicho ficou de fora
             for p in cands:
-                ok, motivo = is_eligible(p, _filters(cfg))
+                ok, motivo = is_eligible(p, _filters(cfg, nome))
                 if not ok:
                     linhas.append(f"    x {motivo}: {str(p.get('productName'))[:70]} | R$ {p.get('price')} | "
                                   f"nota {p.get('ratingStar')} | {p.get('sales')} vendas")

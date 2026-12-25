@@ -166,3 +166,11 @@ def test_unissex_so_nos_estilos_que_o_dono_mandou(nome, nicho):
 ])
 def test_outros_unissex_continuam_fora(nome):
     assert not no_perfil({"productName": nome})
+
+
+def test_so_o_tenis_do_estilo_aceita_50_vendas():
+    from modules.pipeline.pipeline import _filters
+    cfg = {"comissao_minima": 0.05, "nota_minima": 4.7, "vendas_minimas": 100, "preco_minimo": 10, "preco_maximo": 500}
+    minimos = {n: _filters(cfg, n).min_sales for n in rodizio.ATIVOS}
+    assert minimos.pop("masc_sapatos") == 50
+    assert set(minimos.values()) == {100}
