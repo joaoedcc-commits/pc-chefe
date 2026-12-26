@@ -162,6 +162,24 @@ def _estampa_de_rua(palavras: set) -> bool:
         and not palavras & ESTAMPA_DISCRETA
 
 
+# Calca estampada fora do grupo (pedido do dono em 26/12/2026). Muita calca de
+# moletom estampada nao avisa no titulo, entao a de moletom so passa quando o
+# titulo indica que e lisa ou de treino. Conjunto com camiseta segue outra regra.
+CALCA = {"calca", "calcas"}
+CALCA_MOLETOM = {"moletom", "moleton", "moletinho", "flanelada", "flanelado"}
+SEM_ESTAMPA = {"lisa", "lisas", "liso", "lisos", "basica", "basicas", "slim", "dry"}
+
+
+def _calca_estampada(palavras: set, nome: str) -> bool:
+    if not palavras & CALCA or palavras & (PARTE_DE_CIMA | COWBOY):
+        return False
+    if "sem estampa" in nome:
+        return False
+    if palavras & DESENHO or any(p.startswith("estampa") for p in palavras):
+        return True
+    return bool(palavras & CALCA_MOLETOM) and not palavras & SEM_ESTAMPA
+
+
 # Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
 # 25/12/2026). As outras bermudas continuam.
 BERMUDA = {"bermuda", "bermudas", "bermudao", "short", "shorts"}
@@ -236,7 +254,7 @@ def no_perfil(p: dict) -> bool:
     if palavras & (FEMININO | INFANTIL | OUTROS_ASSUNTOS):
         return False
     if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome) \
-            or _estampa_de_rua(palavras):
+            or _estampa_de_rua(palavras) or _calca_estampada(palavras, nome):
         return False
     if palavras & MOLETOM and palavras & TEMA_MOTO:
         return False

@@ -252,3 +252,21 @@ def test_camiseta_de_rua_com_desenho_grande_fica_fora(nome):
 ])
 def test_outras_estampadas_continuam(nome):
     assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "CALÇA DE MOLETOM MASCULINA ESTILOSA ESPORTIVA FLANELADO 100% ALGODÃO CAIMENTO PERFEITO VÁRIAS CORES",
+    "Calça Wide Leg Masculina Estampada Com Estampa Estilosa de Cruz Pássaro Escritas Streetwear",
+    "Calça Masculina Streetwear Dragão",
+])
+def test_calca_estampada_fica_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Calça Jogger Masculina Moletom Moletinho Slim", "Calça Moletom Masculina Lisa", "Calça Jeans Masculina com Elastano",
+    "Calça Moletom Masculina Sem Estampa", "Calça De Linho Masculina Rústica Leve",
+    "Kit Conjunto Camiseta e Calça moletom masculina casual Paris",
+])
+def test_outras_calcas_continuam(nome):
+    assert no_perfil({"productName": nome})
