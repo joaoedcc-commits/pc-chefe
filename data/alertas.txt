@@ -2,3 +2,4 @@
 2026-12-26T13:15:35 | x2 desde 2026-12-25T20:45:44 | envio sem resposta no WhatsApp (masc_camisas): pode nao estar saindo
 2026-12-26T12:16:12 | x1 desde 2026-12-26T12:16:12 | busca falhou em 4 consulta(s): camiseta country masculina p1: error [10000]: System Error
 2026-12-26T16:29:10 | x1 desde 2026-12-26T16:29:10 | envio sem resposta no WhatsApp (masc_perfumes): pode nao estar saindo
+2026-12-26T18:47:06 | x1 desde 2026-12-26T18:47:06 | envio sem resposta no WhatsApp (masc_sapatos): pode nao estar saindo
