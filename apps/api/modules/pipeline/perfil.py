@@ -171,11 +171,12 @@ SEM_ESTAMPA = {"lisa", "lisas", "liso", "lisos", "basica", "basicas", "slim", "d
 
 
 def _calca_estampada(palavras: set, nome: str) -> bool:
-    if not palavras & CALCA or palavras & (PARTE_DE_CIMA | COWBOY):
+    if not palavras & CALCA or palavras & COWBOY or "sem estampa" in nome:
         return False
-    if "sem estampa" in nome:
-        return False
-    if palavras & DESENHO or any(p.startswith("estampa") for p in palavras):
+    estampada = bool(palavras & DESENHO) or any(p.startswith("estampa") for p in palavras)
+    if palavras & PARTE_DE_CIMA:
+        return estampada and bool(palavras & CALCA_MOLETOM)
+    if estampada:
         return True
     return bool(palavras & CALCA_MOLETOM) and not palavras & SEM_ESTAMPA
 

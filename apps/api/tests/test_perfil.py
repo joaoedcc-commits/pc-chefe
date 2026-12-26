@@ -258,6 +258,7 @@ def test_outras_estampadas_continuam(nome):
     "CALÇA DE MOLETOM MASCULINA ESTILOSA ESPORTIVA FLANELADO 100% ALGODÃO CAIMENTO PERFEITO VÁRIAS CORES",
     "Calça Wide Leg Masculina Estampada Com Estampa Estilosa de Cruz Pássaro Escritas Streetwear",
     "Calça Masculina Streetwear Dragão",
+    "Conjunto Moletom Canguru Masculino Blusa De Frio + Calça Moletom Estampados",
 ])
 def test_calca_estampada_fica_fora(nome):
     assert not no_perfil({"productName": nome})
