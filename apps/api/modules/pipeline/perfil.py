@@ -149,7 +149,8 @@ TEMA_MOTO = {"moto", "motos", "grau", "motoqueiro", "motociclista", "motogp", "m
 # country continuam.
 COM_DESENHO = {"camiseta", "camisetas", "camisa", "camisas", "blusa", "blusas", "moletom", "regata"}
 DESENHO = {"anjo", "anjos", "angel", "angels", "arcanjo", "blessed", "caveira", "caveiras", "skull", "dragao",
-           "dragon", "urso", "ursos", "bear", "anime", "goku", "naruto", "gotica", "gotico", "thug", "graffiti"}
+           "dragon", "urso", "ursos", "bear", "anime", "goku", "naruto", "gotica", "gotico", "thug", "graffiti",
+           "leao", "touro", "aguia"}
 ESTAMPA_DISCRETA = {"ny", "york", "paris", "boston", "california", "milano", "minimalista"}
 
 
@@ -179,6 +180,25 @@ def _calca_estampada(palavras: set, nome: str) -> bool:
     if estampada:
         return True
     return bool(palavras & CALCA_MOLETOM) and not palavras & SEM_ESTAMPA
+
+
+# Camiseta country estampada (TXR, Texas, rodeio) fora do grupo (pedido do dono em
+# 27/12/2026). Quase nenhuma avisa da estampa no titulo, entao a parte de cima
+# country so passa quando o titulo mostra que e outro modelo.
+TEMA_COUNTRY = COWBOY | {"texas", "txr", "agro", "barretos", "cautry"}
+COUNTRY_SEM_ESTAMPA = {"xadrez", "polo", "social", "bordada", "bordado", "uv", "termica", "lisa", "lisas"}
+
+
+def _camiseta_country(palavras: set, nome: str) -> bool:
+    if not palavras & (CAMISA | {"camiseta", "camisetas", "regata"}) or not palavras & TEMA_COUNTRY:
+        return False
+    if any(p.startswith("estampa") for p in palavras):
+        return "sem estampa" not in nome
+    return not palavras & COUNTRY_SEM_ESTAMPA
+
+
+# Nenhum anel de dedo, de qualquer material (pedido do dono em 27/12/2026).
+ANEL = {"anel", "aneis", "alianca", "aliancas", "dedeira", "dedeiras"}
 
 
 # Bermuda larga de rua (baggy, balao, jorts) fora do grupo (pedido do dono em
@@ -256,6 +276,8 @@ def no_perfil(p: dict) -> bool:
         return False
     if _camisa_social(palavras, nome) or _bermuda_larga(palavras) or LONG_LINE.search(nome) \
             or _estampa_de_rua(palavras) or _calca_estampada(palavras, nome):
+        return False
+    if palavras & ANEL or _camiseta_country(palavras, nome):
         return False
     if palavras & MOLETOM and palavras & TEMA_MOTO:
         return False

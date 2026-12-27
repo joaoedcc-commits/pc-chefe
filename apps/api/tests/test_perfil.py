@@ -111,7 +111,7 @@ def test_esporte_fino_e_outros_continuam(nome):
 
 @pytest.mark.parametrize("nome,nicho", [
     ("Corrente Masculina Prata 925", "masc_prata"), ("Corrente Masculina Ouro/Prata", "masc_prata"),
-    ("Corrente Masculina Banhada a Ouro 18k", "masc_ouro"), ("Anel Masculino Dourado", "masc_ouro"),
+    ("Corrente Masculina Banhada a Ouro 18k", "masc_ouro"), ("Pulseira Masculina Dourada", "masc_ouro"),
     ("Relógio Masculino Quartz", "masc_acessorios"), ("Carteira Masculina Couro", "masc_acessorios"),
     ("Boné Masculino Aba Curva", "masc_acessorios"), ("Óculos de Sol Masculino", "masc_acessorios"),
     ("Bota Texana Masculina", "masc_cowboy"), ("Cinto Country com Fivela Prata", "masc_cowboy"),
@@ -141,10 +141,8 @@ def test_prata_e_ouro_ficam_em_70_30_mesmo_com_multiplicador(tmp_path, monkeypat
     assert all(a != b for a, b in zip(seq, seq[1:]))
 
 
-def test_camiseta_country_tem_vez_propria():
-    p = {"productName": "kit3 Camiseta Masculina Rodeio Texas Estilo Country", "price": 77.31}
-    assert no_perfil(p) and serve_ao_nicho(p, "masc_country") and not serve_ao_nicho(p, "masc_camisas")
-    assert not serve_ao_nicho({"productName": "Bota Texana Masculina"}, "masc_country")
+def test_camiseta_country_estampada_pausada():
+    assert "masc_country" not in rodizio.ATIVOS and "masc_country" in rodizio.NICHOS
 
 
 @pytest.mark.parametrize("nome,nicho", [
@@ -248,7 +246,7 @@ def test_camiseta_de_rua_com_desenho_grande_fica_fora(nome):
 @pytest.mark.parametrize("nome", [
     "Kit 3 Camisas Paris Masculinas 100% Algodão Camiseta Estampada", "Camiseta Masculina Estampada 100%algodão Casual",
     "Kit 3 Camisetas Masculinas Básica Estampada NY Algodão Casual Streetwear Premium",
-    "Camisa Polo Country Masculino Caveira Chile em Piquet", "kit3 Camiseta Masculina Rodeio Texas Estilo Country",
+    "Camisa Polo Country Masculino Caveira Chile em Piquet",
 ])
 def test_outras_estampadas_continuam(nome):
     assert no_perfil({"productName": nome})
@@ -270,4 +268,24 @@ def test_calca_estampada_fica_fora(nome):
     "Kit Conjunto Camiseta e Calça moletom masculina casual Paris",
 ])
 def test_outras_calcas_continuam(nome):
+    assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Kit 3 Camisetas Masculina Country TXR", "kit3 Camiseta Masculina Rodeio Texas Estilo Country",
+    "Kit 5 Camisas Country Masculinas Fio 30.1 Algodão Premium Western", "Kit Camisa e Short Masculino Estampado Country Texas",
+    "Kit 2 Camisetas Masculina Leão de Judá Estampada",
+    "Anel de Pedra Masculina Dourado em Aço inoxidável 316L", "Kit 7 Anéis Masculino Prateado",
+    "Dedeira Moeda Antiga Masculina", "Aliança Masculina Prata 925",
+])
+def test_camiseta_country_estampada_e_anel_ficam_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Camisa Xadrez Manga Longa Masculina Social Country Bordada Lida de Boiadeiro", "Calça Jeans Country Masculina",
+    "Kit Camisa Uv Masculina Country Proteção Térmica", "Boné Texas Premium Original Masculino Country",
+    "Corrente Masculina Prata 925", "Pulseira Masculina Prata",
+])
+def test_resto_do_country_e_das_joias_continua(nome):
     assert no_perfil({"productName": nome})

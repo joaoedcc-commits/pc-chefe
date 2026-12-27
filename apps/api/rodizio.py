@@ -57,7 +57,7 @@ NICHOS = {
         "chapéu country masculino", "chapéu cowboy masculino", "boné country masculino", "cinto country masculino",
         "camisa country masculina", "botina country masculina",
     ],
-    # Camiseta estampada country, estilo TXR/Texas (exemplo que o dono mandou em 25/12/2026).
+    # Camiseta estampada country: pausada em 27/12/2026, o dono nao quer mais.
     "masc_country": [
         "camiseta country masculina", "kit camiseta country masculina", "camiseta rodeio masculina",
         "camiseta texas masculina",
@@ -78,17 +78,17 @@ NICHOS = {
     ],
     # Prata (pedido do dono em 25/12/2026).
     "masc_prata": [
-        "corrente prata 925 masculina", "pulseira prata 925 masculina", "anel prata 925 masculino",
+        "corrente prata 925 masculina", "pulseira prata 925 masculina",
         "kit corrente e pulseira prata masculina", "cordão prata masculino", "pingente prata masculino",
         "corrente banhada a prata masculina",
     ],
     "masc_ouro": [
         "corrente banhada a ouro masculina", "pulseira banhada a ouro masculina", "corrente dourada masculina",
-        "anel dourado masculino", "cordão ouro 18k masculino", "kit corrente e pulseira dourada masculina",
+        "cordão ouro 18k masculino", "kit corrente e pulseira dourada masculina",
     ],
     "masc_joias": [
         "corrente masculina", "pulseira masculina", "kit corrente e pulseira masculina",
-        "colar masculino", "anel masculino", "pulseira couro masculina", "brinco masculino",
+        "colar masculino", "pulseira couro masculina", "brinco masculino",
     ],
 }
 
@@ -97,7 +97,7 @@ NICHOS = {
 # Pedido do dono em 25/12/2026: joia 70% de prata e 30% de ouro, roupa so do
 # nicho de roupas masculinas estilosas; cowboy, perfume e os outros acessorios
 # (carteira, bone, oculos) continuam como estavam.
-BASE = {"masc_camisas": 9, "masc_sapatos": 1, "masc_bones": 1, "masc_country": 2, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
+BASE = {"masc_camisas": 9, "masc_sapatos": 1, "masc_bones": 1, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
         "masc_cowboy": 3, "masc_acessorios": 2}
 # O resultado de vendas nao mexe nestes: a divisao e a que o dono pediu.
 FIXOS = {"masc_camisas", "masc_prata", "masc_ouro"}
