@@ -78,13 +78,15 @@ NICHOS = {
     ],
     # Prata (pedido do dono em 25/12/2026).
     "masc_prata": [
-        "corrente prata 925 masculina", "pulseira prata 925 masculina",
-        "kit corrente e pulseira prata masculina", "cordão prata masculino", "pingente prata masculino",
-        "corrente banhada a prata masculina",
+        # corrente fina com pingente (pedido do dono em 28/12/2026)
+        "corrente fina masculina pingente prata", "corrente masculina com pingente prata 925",
+        "correntinha prata 925 masculina", "corrente veneziana prata masculina", "corrente masculina prata crucifixo",
+        "corrente piastrini prata masculina", "pulseira masculina prata fina",
     ],
     "masc_ouro": [
-        "corrente banhada a ouro masculina", "pulseira banhada a ouro masculina", "corrente dourada masculina",
-        "cordão ouro 18k masculino", "kit corrente e pulseira dourada masculina",
+        "corrente fina banhada a ouro masculina pingente", "corrente masculina ouro 18k pingente cruz",
+        "cordão masculino fino banhado a ouro", "corrente piastrini banhada a ouro masculina",
+        "correntinha dourada masculina", "pulseira masculina fina banhada a ouro",
     ],
     "masc_joias": [
         "corrente masculina", "pulseira masculina", "kit corrente e pulseira masculina",

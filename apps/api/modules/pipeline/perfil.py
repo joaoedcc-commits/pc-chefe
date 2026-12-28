@@ -34,7 +34,7 @@ ROUPAS = {"camiseta", "camisetas", "camisa", "camisas", "polo", "polos", "regata
           "pijamas", "roupao", "cueca", "cuecas", "meia", "meias", "segundapele", "gravata", "gravatas"}
 CALCADOS = {"tenis", "sapatenis", "sapato", "sapatos", "chinelo", "chinelos", "sandalia", "bota", "botas",
             "botina", "botinas", "coturno", "mocassim", "papete", "slide"}
-ACESSORIOS = {"relogio", "relogios", "smartwatch", "carteira", "carteiras", "cinto", "cintos", "bone",
+ACESSORIOS = {"correntinha", "gargantilha", "relogio", "relogios", "smartwatch", "carteira", "carteiras", "cinto", "cintos", "bone",
               "bones", "chapeu", "chapeus", "fivela", "fivelas", "oculos", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel", "aneis", "pingente", "bracelete",
               "braceletes", "escapulario", "brinco", "brincos", "aliancas",
               "alianca", "bolsa", "pochete", "mochila", "necessaire", "suspensorio"}
@@ -228,11 +228,45 @@ def _normalizar(nome) -> str:
 # Cada nicho so manda o que e dele (pedido do dono em 25/12/2026): joia so de
 # prata ou de ouro, e roupa sem cueca, meia nem pijama. Prata e ouro no mesmo
 # titulo conta como prata.
-JOIAS = {"corrente", "correntes", "colar", "pulseira", "pulseiras", "anel", "aneis", "pingente", "bracelete",
+JOIAS = {"correntinha", "gargantilha", "corrente", "correntes", "colar", "pulseira", "pulseiras", "anel", "aneis", "pingente", "bracelete",
          "braceletes", "escapulario", "brinco", "brincos", "alianca", "aliancas"}
 PRATA = {"prata", "prateado", "prateada", "prata925", "925", "silver"}
 OURO = {"ouro", "dourado", "dourada", "dourados", "douradas", "18k", "gold"}
 ROUPA_FORA = {"cueca", "cuecas", "meia", "meias", "pijama", "pijamas", "roupao"}
+
+
+# Corrente e pulseira so finas, de preferencia com pingente (pedido do dono em
+# 28/12/2026; o exemplo de 4mm que ele aprovou e o limite). Aco inox costuma ser
+# grosso e nao avisar, entao so passa quando o titulo diz que e fina.
+CORRENTES = {"corrente", "correntes", "correntinha", "colar", "cordao", "gargantilha", "pulseira", "pulseiras",
+             "bracelete", "braceletes"}
+FINAS = {"fina", "finas", "fino", "finos", "fininha", "fininho", "correntinha", "veneziana", "piastrini", "piastrine",
+         "palito", "tijolinho", "cartier", "bolinha"}
+GROSSAS = {"grossa", "grossas", "grosso", "grossos", "larga", "largo", "3x1", "3por1", "baiano", "baiana", "mista",
+           "lacraia", "cuban", "cubana"}
+COM_PINGENTE = {"pingente", "pingentes", "crucifixo", "cruz", "terco", "escapulario"}
+ACO = {"aco", "inox", "inoxidavel", "inoxi"}
+ESPESSURA = re.compile(r"(\d+(?:[.,]\d+)?) ?mm\b", re.I)
+ESPESSURA_MAX = 4.0
+
+
+def _corrente_fina(p: dict) -> bool:
+    titulo = str(p.get("productName") or "")
+    nome = _normalizar(titulo)
+    palavras = set(nome.split())
+    if not palavras & CORRENTES:
+        return True
+    medidas = [float(m.replace(",", ".")) for m in ESPESSURA.findall(titulo)]
+    if palavras & GROSSAS or any(m > ESPESSURA_MAX for m in medidas) or re.search(r"\b[5-9]m\b", nome):
+        return False
+    # em aco, elo 1x1 e 4mm ja ficam grossos na foto
+    if palavras & ACO and (any(m > 3 for m in medidas) or re.search(r"\b1 ?x? ?1\b", nome)):
+        return False
+    if re.search(r"\bkit \d\d\b", nome):  # atacado, com varias espessuras
+        return False
+    if medidas or palavras & FINAS:
+        return True
+    return bool(palavras & COM_PINGENTE) and not palavras & ACO
 
 
 def serve_ao_nicho(p: dict, nicho: str) -> bool:
@@ -243,6 +277,8 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
         return _bone_ny(palavras, nome) and not palavras & (ROUPAS | COWBOY)
     if nicho in ("masc_prata", "masc_ouro"):
         if not palavras & ACESSORIOS or palavras & (ROUPAS | CALCADOS | PERFUMES | COWBOY):
+            return False
+        if not _corrente_fina(p):
             return False
         prata = bool(palavras & PRATA)
         return prata if nicho == "masc_prata" else bool(palavras & OURO) and not prata
@@ -255,7 +291,7 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
     if nicho == "masc_country":
         return bool(palavras & COWBOY) and bool(palavras & (CAMISA | {"camiseta", "camisetas"}))
     if nicho == "masc_cowboy":
-        return bool(palavras & COWBOY) and not palavras & PERFUMES
+        return bool(palavras & COWBOY) and not palavras & (PERFUMES | JOIAS)
     if nicho == "masc_acessorios":
         return bool(palavras & ACESSORIOS) and not _bone_ny(palavras, nome) and not palavras & (JOIAS | ROUPAS | CALCADOS | PERFUMES | COWBOY)
     return True

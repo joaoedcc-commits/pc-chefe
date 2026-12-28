@@ -110,8 +110,8 @@ def test_esporte_fino_e_outros_continuam(nome):
 
 
 @pytest.mark.parametrize("nome,nicho", [
-    ("Corrente Masculina Prata 925", "masc_prata"), ("Corrente Masculina Ouro/Prata", "masc_prata"),
-    ("Corrente Masculina Banhada a Ouro 18k", "masc_ouro"), ("Pulseira Masculina Dourada", "masc_ouro"),
+    ("Corrente Fina Masculina Prata 925", "masc_prata"), ("Corrente Masculina Pingente Cruz Ouro/Prata", "masc_prata"),
+    ("Corrente Masculina 2mm Banhada a Ouro 18k", "masc_ouro"), ("Pulseira Masculina Fina Dourada", "masc_ouro"),
     ("Relógio Masculino Quartz", "masc_acessorios"), ("Carteira Masculina Couro", "masc_acessorios"),
     ("Boné Masculino Aba Curva", "masc_acessorios"), ("Óculos de Sol Masculino", "masc_acessorios"),
     ("Bota Texana Masculina", "masc_cowboy"), ("Cinto Country com Fivela Prata", "masc_cowboy"),
@@ -289,3 +289,26 @@ def test_camiseta_country_estampada_e_anel_ficam_fora(nome):
 ])
 def test_resto_do_country_e_das_joias_continua(nome):
     assert no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome,nicho", [  # os tres primeiros sao os exemplos do dono
+    ("Correntinha Prata 925 Masculina Curta + Pingente Cristo Retangular Folheada", "masc_prata"),
+    ("Corrente Cordão Masculino Banhado a Prata 925 4mm com Pulseira Opcional", "masc_prata"),
+    ("Corrente + Pingente Cruz Palito Banhados a ouro 18k Cordão Masculina Crucifixo", "masc_ouro"),
+    ("Pulseira Masculina Prata Fina 1.2mm Veneziana Banhada Prata 925", "masc_prata"),
+    ("Corrente Masculina Prata Fina 2.5mm + Pingente Crucifixo", "masc_prata"),
+])
+def test_corrente_fina_passa(nome, nicho):
+    assert no_perfil({"productName": nome}) and serve_ao_nicho({"productName": nome}, nicho)
+
+
+@pytest.mark.parametrize("nome", [  # o primeiro e o exemplo do dono
+    "Kit Colar Corrente Prata Masculina  Pulseira Aço inoxidável 70cm NÃO ESCURECE",
+    "Corrente Masculina 7mm Aço Inox Prata Grummet Colar Cordão", "Corrente Masculina Grossa Dourada com Pingente",
+    "Corrente de prata 925 3por1 10mm masculino com pingente sao jorge", "Pulseira Masculina 6m fina aço inox prata",
+    "TB Moda Kit Corrente e Pulseira cordao masculino Cruz prata aço inox pingente Crucifixo",
+    "Kit 12 Pcs Pulseira masculina fina aço inox prata", "Pulseira Elo Duplo 10mm Prata Mista 925 Masculina",
+    "Pulseira Grumet 1x1 Masculina Aço Inox Prata 4mm", "Pulseira masculina fina aço inox prata 1×1",
+])
+def test_corrente_grossa_fica_fora(nome):
+    assert not any(serve_ao_nicho({"productName": nome}, n) for n in rodizio.ATIVOS)
