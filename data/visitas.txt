@@ -7,7 +7,7 @@ conversoes: 29
 
   15 conversoes vieram de link sem subId e produto nao reconhecido; nao entram no peso
 
-posts enviados no periodo: 142
+posts enviados no periodo: 145
 
 sem conversoes com nicho no periodo: o rodizio segue igual (pesos de base)
 
