@@ -28,7 +28,8 @@ from modules.copywriter.writer import make_llm  # noqa: E402
 from modules.db.store import Store, normalizar_nome  # noqa: E402
 from modules.pipeline.lista import run_lista
 from modules.pipeline.mercadolivre import carregar as carregar_ml, run_ml, vez_do_ml  # noqa: E402
-from modules.pipeline.pipeline import run_cycle  # noqa: E402
+from modules.pipeline.pipeline import _nicho_atual, run_cycle  # noqa: E402
+import rodizio  # noqa: E402
 from modules.scheduler.schedule import next_due_slot  # noqa: E402
 from modules.settings import ROOT, load_settings  # noqa: E402
 from modules.shopee.client import ShopeeClient  # noqa: E402
@@ -94,7 +95,21 @@ def rodada(cfg, shopee, llm, wa, db, now, group, slot):
             show_ml(r)
             return
         log.info("Vez do Mercado Livre sem produto (%s): publicando da Shopee.", r["status"])
-    show(run_cycle(cfg, shopee, llm, wa, db, now, send=True, group_id=group, slot=slot))
+    show(publicar_shopee(cfg, shopee, llm, wa, db, now, group, slot))
+
+
+def publicar_shopee(cfg, shopee, llm, wa, db, now, group, slot):
+    """Publica do nicho da vez; se ele nao tiver produto, tenta os nichos de reserva."""
+    atual = _nicho_atual()
+    reservas = [n for n in rodizio.RESERVA if n != atual]
+    r = run_cycle(cfg, shopee, llm, wa, db, now, send=True, group_id=group, slot=slot, registrar_vazio=not reservas)
+    for i, nicho in enumerate(reservas):
+        if r["status"] != "sem_produto":
+            break
+        log.info("Nicho sem produto: tentando %s", nicho)
+        r = run_cycle({**cfg, "palavras_de_busca": rodizio.NICHOS[nicho]}, shopee, llm, wa, db, now, send=True,
+                      group_id=group, slot=slot, nicho=nicho, registrar_vazio=i == len(reservas) - 1)
+    return r
 
 
 def main():

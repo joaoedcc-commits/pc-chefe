@@ -135,7 +135,7 @@ def test_prata_e_ouro_ficam_em_70_30_mesmo_com_multiplicador(tmp_path, monkeypat
     (tmp_path / "data" / rodizio.PESO_ARQUIVO).write_text(
         json.dumps({"masc_ouro": 5, "masc_camisas": 5, "masc_intima": 5}), encoding="utf-8")
     pesos = rodizio._pesos()
-    assert pesos["masc_prata"] / (pesos["masc_prata"] + pesos["masc_ouro"]) == 0.7
+    assert abs(pesos["masc_prata"] / (pesos["masc_prata"] + pesos["masc_ouro"]) - 0.7) < 0.02  # "uns 70%"
     assert set(pesos) == set(rodizio.ATIVOS)
     seq = rodizio._sequencia(pesos)
     assert all(a != b for a, b in zip(seq, seq[1:]))

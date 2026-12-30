@@ -99,8 +99,12 @@ NICHOS = {
 # Pedido do dono em 25/12/2026: joia 70% de prata e 30% de ouro, roupa so do
 # nicho de roupas masculinas estilosas; cowboy, perfume e os outros acessorios
 # (carteira, bone, oculos) continuam como estavam.
-BASE = {"masc_camisas": 9, "masc_sapatos": 1, "masc_bones": 1, "masc_prata": 7, "masc_ouro": 3, "masc_perfumes": 4,
-        "masc_cowboy": 3, "masc_acessorios": 2}
+# Em 30/12/2026 ele pediu ainda mais roupa estilosa: metade das ofertas. O espaco
+# saiu das joias finas, que tem poucos produtos e estavam deixando horario vazio.
+BASE = {"masc_camisas": 20, "masc_sapatos": 1, "masc_bones": 1, "masc_prata": 5, "masc_ouro": 2, "masc_perfumes": 5,
+        "masc_cowboy": 4, "masc_acessorios": 2}
+# Nicho da vez sem produto: tenta estes, nesta ordem, para o horario nao ficar vazio.
+RESERVA = ["masc_camisas", "masc_perfumes", "masc_cowboy"]
 # O resultado de vendas nao mexe nestes: a divisao e a que o dono pediu.
 FIXOS = {"masc_camisas", "masc_prata", "masc_ouro"}
 
@@ -150,6 +154,13 @@ def _sequencia(pesos: dict) -> list:
             if saida[-1] not in (a, b) and saida[k] not in (saida[-2], saida[0]):
                 saida[k], saida[-1] = saida[-1], saida[k]
                 break
+        else:
+            # nicho com metade das rodadas: a troca nao cabe, entao o ultimo vai
+            # para o vao entre dois vizinhos que nao sejam ele
+            for k in range(1, len(saida) - 1):
+                if saida[-1] not in (saida[k - 1], saida[k]):
+                    saida.insert(k, saida.pop())
+                    break
     return saida
 
 

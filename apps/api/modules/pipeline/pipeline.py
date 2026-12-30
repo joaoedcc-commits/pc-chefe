@@ -141,8 +141,8 @@ def _sem_resposta(erro) -> bool:
     return isinstance(erro, UazapiSemResposta)
 
 
-def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None) -> dict:
-    nicho = _nicho_atual()
+def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None, nicho="", registrar_vazio=True) -> dict:
+    nicho = nicho or _nicho_atual()
     cands, falhas = collect_candidates(cfg, shopee)
     log.info("%d produtos candidatos encontrados", len(cands))
     if not cands and falhas:
@@ -262,6 +262,6 @@ def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None) -> di
         db.add(now, "erro", slot, error=erro[:300])
         return {"status": "erro", "error": erro}
 
-    if send:
+    if send and registrar_vazio:
         db.add(now, "sem_produto", slot, error="nenhum produto aprovado neste ciclo")
     return {"status": "sem_produto"}
