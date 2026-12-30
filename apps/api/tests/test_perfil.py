@@ -55,7 +55,8 @@ def test_rodizio_passa_por_todos_os_nichos_sem_mexer_no_settings(tmp_path, monke
     original = json.dumps({"modo": "teste", "palavras_de_busca": ["x"]})
     (tmp_path / "settings.json").write_text(original, encoding="utf-8")
     vistos = []
-    for _ in range(sum(rodizio._pesos().values())):
+    for usados in range(sum(rodizio._pesos().values())):
+        monkeypatch.setattr(rodizio, "_horarios_usados", lambda: usados)  # um horario usado por vez
         rodizio.main()
         nicho = (tmp_path / "data" / "last_keyword.txt").read_text(encoding="utf-8")
         assert settings.load_settings()["palavras_de_busca"] == rodizio.NICHOS[nicho]

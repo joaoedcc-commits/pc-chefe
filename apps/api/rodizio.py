@@ -4,6 +4,7 @@ grava as palavras de busca dele em data/ciclo.json (lido por settings.py).
 O settings.json nunca e alterado pelo robo: ele e so do dono.
 """
 import json
+import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -164,15 +165,29 @@ def _sequencia(pesos: dict) -> list:
     return saida
 
 
+def _horarios_usados() -> int:
+    """Quantos horarios ja foram usados desde o inicio.
+
+    A fila so anda quando um horario e usado. O plantao roda a cada ~6 minutos e
+    publica a cada 20: se andasse a cada volta, pularia nichos e a divisao real
+    nao seria a de BASE.
+    """
+    banco = ROOT / "data" / "modamasculina.db"
+    if not banco.exists():
+        return 0
+    db = sqlite3.connect(banco)
+    try:
+        return db.execute("SELECT COUNT(DISTINCT substr(created_at,1,10) || slot) FROM posts "
+                          "WHERE slot IS NOT NULL").fetchone()[0]
+    finally:
+        db.close()
+
+
 def main():
     estado = ROOT / "data" / "last_keyword.txt"
     posicao = ROOT / "data" / "posicao_rodizio.txt"
     sequencia = _sequencia(_pesos())
-    try:
-        pos = int(posicao.read_text(encoding="utf-8").strip())
-    except (FileNotFoundError, ValueError):
-        pos = -1
-    pos = (pos + 1) % len(sequencia)
+    pos = _horarios_usados() % len(sequencia)
     proximo = sequencia[pos]
 
     estado.parent.mkdir(parents=True, exist_ok=True)
