@@ -14,9 +14,9 @@ from modules.pipeline.perfil import no_perfil, serve_ao_nicho  # noqa: E402
 PASSA = [
     "Kit 5 Camisetas Masculinas Básicas Algodão", "Calça Jeans Masculina Slim com Elastano",
     "Tênis Masculino Casual Leve", "Carteira Masculina Porta Cartão Couro", "Relógio Masculino Quartz",
-    "Jaqueta Corta Vento Masculina", "Perfume Árabe Masculino 100ml EDP", "Deo Colônia Masculina Amadeirada",
+    "Jaqueta Corta Vento Masculina Lisa", "Perfume Árabe Masculino 100ml EDP", "Deo Colônia Masculina Amadeirada",
     "Eau de Parfum for Men 100ml", "Camisa Segunda Pele Masculina", "Camiseta Masculina Unissex Oversized",
-    "Camiseta Masculina Homem Aranha", "Bota Texana Masculina Bico Quadrado", "Fivela Country Touro Prata",
+    "Perfume Masculino Homem Aranha", "Bota Texana Masculina Bico Quadrado", "Fivela Country Touro Prata",
     "Chapéu Cowboy Americano Preto Masculino", "Boné Country Aba Curva", "Cinto Country com Fivela Rodeio",
     "Calça Jeans Country Masculina", "Bracelete Masculino Aço Inox", "Kit Corrente + Pulseira Masculina Banhada",
     "Escapulário Masculino Prata",
@@ -213,7 +213,7 @@ def test_camiseta_long_line_fica_fora(nome):
 
 @pytest.mark.parametrize("nome", [
     "Kit 3 Camisetas Masculinas Lisas Algodão", "Camiseta Oversized Masculina", "Camiseta Masculina Gola Redonda",
-    "Suéter Masculino Tricô Manga Longa", "Camiseta Masculina Gola Alongada Ribana",
+    "Suéter Masculino Tricô Manga Longa Liso", "Camiseta Masculina Gola Alongada Ribana",
 ])
 def test_outras_camisetas_continuam(nome):
     assert no_perfil({"productName": nome})
@@ -228,8 +228,8 @@ def test_moletom_de_moto_fica_fora(nome):
 
 
 @pytest.mark.parametrize("nome", [
-    "Moletom Masculino Slim Gola Alta com Zíper Premium Casual Inverno", "Moletom Masculino Canguru com Capuz Liso",
-    "Sueter tricot masculino casaco blusa de frio gola redonda", "Bermuda Moletom Masculina Lisa",
+    "Moletom Masculino Slim Gola Alta com Zíper Premium Liso Inverno", "Moletom Masculino Canguru com Capuz Liso",
+    "Sueter tricot masculino casaco blusa de frio gola redonda básico", "Bermuda Moletom Masculina Lisa",
 ])
 def test_outros_moletons_continuam(nome):
     assert no_perfil({"productName": nome})
@@ -313,3 +313,26 @@ def test_corrente_fina_passa(nome, nicho):
 ])
 def test_corrente_grossa_fica_fora(nome):
     assert not any(serve_ao_nicho({"productName": nome}, n) for n in rodizio.ATIVOS)
+
+
+@pytest.mark.parametrize("nome", [  # os dois primeiros sao os exemplos do dono
+    "Camiseta Masculina Pato estiloso Camisa 100% Algodão Malha 30.1",
+    "Jaqueta Militar Marinha United States Air Marine Com Ziper Esportiva Casual Dia a Dia Estilosa Roupa Masculina",
+    "Camiseta Camisa Patolino Pato Estiloso Blusa Masculina", "Camiseta Masculina Mickey Algodão",
+    "Camiseta Masculina Homem Aranha", "Moletom Masculino Canguru Estampado", "Jaqueta Bomber Masculina Premium",
+    "Blusa de Frio Masculina com Ziper", "Sueter Masculino Lã Tricot Xadrez Blusa de Frio Básica",
+    "Jaqueta Masculina Lisa Militar com Patch", "Conjunto Moletom Masculino Blusa e Calça",
+])
+def test_personagem_e_frio_sem_ser_liso_ficam_fora(nome):
+    assert not no_perfil({"productName": nome})
+
+
+@pytest.mark.parametrize("nome", [
+    "Suéter Masculino Tricô Liso Básico Gola Careca Inverno", "Jaqueta Corta Vento Masculino Plus Size Impermeável Liso",
+    "Blusa de Frio Moletom com Ziper Masculino Liso", "Moletom Canguru Masculino Sem Estampa",
+    "camiseta Suéter de Manga Curta de Tricô Canelado de Cor Sólida masculina", "Bermuda Moletom Masculina",
+    "Camisa Masculina 100% Algodão Italy Estampada estilosa Camiseta Blusa Presente",
+    "Kit Conjunto Camiseta e Calça moletom Moda masculina casual Paris",
+])
+def test_frio_liso_e_outras_estampas_passam(nome):
+    assert no_perfil({"productName": nome})

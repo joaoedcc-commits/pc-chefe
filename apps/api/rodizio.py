@@ -27,7 +27,8 @@ NICHOS = {
         "roupas masculinas estilosas", "camisa masculina estilosa", "conjunto masculino estiloso",
         "calça masculina estilosa", "bermuda masculina estilosa", "polo italiana masculina",
         "camisa polo tricô masculina", "camisa esporte fino masculina", "camiseta tricô masculina",
-        "conjunto canelado masculino",
+        "conjunto canelado masculino", "calça linho masculina", "conjunto linho masculino verão",
+        "polo masculina texturizada", "camiseta canelada masculina", "camisa polo zíper masculina",
     ],
     "masc_calcas": [
         "calça jeans masculina", "calça masculina", "calça cargo masculina",

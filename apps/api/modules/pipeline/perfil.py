@@ -163,6 +163,48 @@ def _estampa_de_rua(palavras: set) -> bool:
         and not palavras & ESTAMPA_DISCRETA
 
 
+# Camiseta com personagem ou desenho animado fora do grupo (pedido do dono em
+# 31/12/2026; o exemplo foi um pato). As outras estampas pequenas continuam.
+PERSONAGEM = {"pato", "patos", "patolino", "donald", "mickey", "minnie", "pateta", "disney", "looney", "tunes",
+              "pernalonga", "frajola", "piupiu", "taz", "snoopy", "garfield", "simpsons", "simpson", "homer", "bart",
+              "stitch", "sonic", "pokemon", "pikachu", "minions", "shrek", "scooby", "popeye", "mcqueen", "marvel",
+              "vingadores", "batman", "superman", "spiderman", "hulk", "deadpool", "venom", "coringa", "cartoon",
+              "desenho", "desenhos", "personagem", "personagens"}
+HEROI = re.compile(r"\b(homem aranha|homem de ferro|(spider|iron|super|bat) man|bob esponja|tio patinhas|pantera cor de rosa)\b")
+
+
+def _personagem(palavras: set, nome: str) -> bool:
+    return bool(palavras & ROUPAS) and (bool(palavras & PERSONAGEM) or bool(HEROI.search(nome)))
+
+
+# Blusa de frio, casaco, moletom e jaqueta so lisos (pedido do dono em 31/12/2026).
+# A jaqueta que ele recusou tinha emblemas e o titulo nao avisava, entao so passa
+# quando o titulo diz que e lisa. "Blusa" sozinha nao conta: aparece em camiseta.
+FRIO = {"jaqueta", "jaquetas", "casaco", "casacos", "sueter", "sueteres", "cardigan", "cortavento", "agasalho",
+        "agasalhos", "blusao", "bomber", "canguru", "puffer", "parka"}
+FRIO_FRASE = re.compile(r"\b(blusas? de frio|corta vento)\b")
+MOLETOM_TECIDO = {"moletom", "moletons", "moleton"}
+LISO = {"liso", "lisa", "lisos", "lisas", "basico", "basica", "basicos", "basicas"}
+LISO_FRASE = re.compile(r"\b(sem estampas?|cor(es)? solidas?)\b")
+NAO_LISO = {"xadrez", "listrado", "listrada", "listras", "camuflado", "camuflada", "militar", "bordado", "bordada",
+            "patch", "patches", "college", "varsity"}
+
+
+def _frio_estampado(palavras: set, nome: str) -> bool:
+    frio = bool(palavras & FRIO) or bool(FRIO_FRASE.search(nome))
+    if palavras & MOLETOM_TECIDO:
+        # calca, bermuda ou conjunto com camiseta: moletom ali e o tecido da parte de baixo
+        embaixo = palavras & (CALCA | BERMUDA)
+        em_cima = palavras & {"blusa", "blusas", "capuz", "conjunto", "conjuntos"}
+        frio = frio or not embaixo or bool(em_cima) and not palavras & {"camiseta", "camisetas"}
+    if not frio or nome.find("manga curta") >= 0:
+        return False
+    sem_estampa = LISO_FRASE.sub(" ", nome)
+    if palavras & (NAO_LISO | DESENHO) or any(p.startswith("estampa") for p in sem_estampa.split()):
+        return True
+    return not palavras & LISO and sem_estampa == nome
+
+
 # Calca estampada fora do grupo (pedido do dono em 26/12/2026). Muita calca de
 # moletom estampada nao avisa no titulo, entao a de moletom so passa quando o
 # titulo indica que e lisa ou de treino. Conjunto com camiseta segue outra regra.
@@ -298,6 +340,9 @@ def serve_ao_nicho(p: dict, nicho: str) -> bool:
 
 
 def no_perfil(p: dict) -> bool:
+    original = _normalizar(p.get("productName"))
+    if _personagem(set(original.split()), original) or _frio_estampado(set(original.split()), original):
+        return False
     nome = PERSONAGENS.sub(" ", _normalizar(p.get("productName")))
     if BODY_SPLASH.search(nome):
         return False
