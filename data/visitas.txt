@@ -1,13 +1,13 @@
 periodo: ultimos 30 dias
 
-conversoes: 30
+conversoes: 29
 
-  sem_marca: 16 conversoes | R$ 134.00 de comissao
+  sem_marca: 15 conversoes | R$ 131.91 de comissao
   outro_robo: 14 conversoes | R$ 129.04 de comissao
 
-  16 conversoes vieram de link sem subId e produto nao reconhecido; nao entram no peso
+  15 conversoes vieram de link sem subId e produto nao reconhecido; nao entram no peso
 
-posts enviados no periodo: 175
+posts enviados no periodo: 186
 
 sem conversoes com nicho no periodo: o rodizio segue igual (pesos de base)
 
